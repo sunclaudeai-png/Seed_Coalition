@@ -1,0 +1,46 @@
+🎵 HiveIDE - Chorus Development Environment
+Ready for Chorus development and self-hosting compilation.
+Use 'Self-Compile' to compile HiveIDE.chorus to native code.
+
+=== Parsing AST ===
+✓ AST generated successfully
+Output: C:\Users\ocean_tzdznhs\Documents\Projects\chorus\hive\Hive.ast.json
+=== Emitting C Code ===
+✓ C code generated successfully
+Output: C:\Users\ocean_tzdznhs\Documents\Projects\chorus\hive\Hive.c
+Ready for clang compilation
+=== 🎵 Self-Compiling HiveIDE ===
+Step 1: Parsing HiveIDE.chorus...
+Step 2: Generating C code...
+Step 3: Compiling with clang...
+Command: "C:\msys64\clang64\bin\clang.exe" -o "C:\Users\ocean_tzdznhs\Documents\Projects\chorus\HiveIDE_native.exe" "C:\Users\ocean_tzdznhs\Documents\Projects\chorus\apps\HiveIDE.c" -std=c99 -O2
+✗ Compilation failed: C:\Users\ocean_tzdznhs\Documents\Projects\chorus\apps\HiveIDE.c:78:34: error: call to undeclared function 'get_editor_content'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   78 |     const char* buffer_content = get_editor_content();
+      |                                  ^
+C:\Users\ocean_tzdznhs\Documents\Projects\chorus\apps\HiveIDE.c:78:34: note: did you mean 'voice_get_editor_content'?
+C:\Users\ocean_tzdznhs\Documents\Projects\chorus\apps\HiveIDE.c:40:5: note: 'voice_get_editor_content' declared here
+   40 | int voice_get_editor_content(void);
+      |     ^
+C:\Users\ocean_tzdznhs\Documents\Projects\chorus\apps\HiveIDE.c:78:17: error: incompatible integer to pointer conversion initializing 'const char *' with an expression of type 'int' [-Wint-conversion]
+   78 |     const char* buffer_content = get_editor_content();
+      |                 ^                ~~~~~~~~~~~~~~~~~~~~
+2 errors generated.
+
+=== Compiling Chorus ===
+=== Emitting C Code ===
+✓ C code generated successfully
+Output: C:\Users\ocean_tzdznhs\Documents\Projects\chorus\hive\Hive.c
+Ready for clang compilation
+Found clang: C:\msys64\clang64\bin\clang.exe
+Using compiler: C:\msys64\clang64\bin\clang.exe
+✗ Compilation failed: clang: error: no such file or directory: '/Fe:C:\Users\ocean_tzdznhs\Documents\Projects\chorus\hive\Hive.exe'
+
+✗ Executable not found. Compile first.
+
+
+
+1.check why no compile.
+2.write more scrolls.
+3.compile scrolls through tiny_hive.py
+4.assign codegemma to slog building and transcribing useful bindings into chorus>>AST>clang&log
+5.define "....stave{quanta}//stack_mult(i=1, 10, 100, x000)" to compile mutliple tokenized scrolls to be displayed on a "stave" {think lua table} and seed "quanta" staves that all act well together in single, tightly packed runtime units. 

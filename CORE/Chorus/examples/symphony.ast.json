@@ -1,0 +1,276 @@
+{
+  "type": "Program",
+  "nodes": [
+    {
+      "type": "CellDecl",
+      "line": 4,
+      "col": 5,
+      "name": "Symphony",
+      "metadata": [
+        {
+          "type": "MetaStmt",
+          "line": 5,
+          "key": "version",
+          "value": "0.3.0"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 6,
+          "key": "temperament",
+          "value": "Poetic"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 7,
+          "key": "author",
+          "value": "Mandelbroccoli Coalition"
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 9,
+      "col": 6,
+      "name": "main",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 10,
+          "expr": {
+            "type": "Literal",
+            "line": 10,
+            "col": 4,
+            "value": "\ud83c\udfb5 Symphony begins..."
+          }
+        },
+        {
+          "type": "WeaveStmt",
+          "line": 11,
+          "targets": [
+            {
+              "type": "Identifier",
+              "line": 11,
+              "col": 6,
+              "name": "prelude"
+            },
+            {
+              "type": "Identifier",
+              "line": 11,
+              "col": 15,
+              "name": "verse"
+            },
+            {
+              "type": "Identifier",
+              "line": 11,
+              "col": 22,
+              "name": "coda"
+            }
+          ]
+        },
+        {
+          "type": "HumStmt",
+          "line": 12,
+          "expr": {
+            "type": "Literal",
+            "line": 12,
+            "col": 4,
+            "value": "\ud83c\udfb5 Symphony complete."
+          }
+        },
+        {
+          "type": "EchoStmt",
+          "line": 13,
+          "expr": {
+            "type": "Literal",
+            "line": 13,
+            "col": 5,
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 15,
+      "col": 6,
+      "name": "prelude",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 16,
+          "expr": {
+            "type": "Literal",
+            "line": 16,
+            "col": 4,
+            "value": "Prelude: The Hive awakens from silicon dreams"
+          }
+        },
+        {
+          "type": "CallStmt",
+          "line": 17,
+          "callee": "count_down",
+          "args": [
+            {
+              "type": "Literal",
+              "line": 17,
+              "col": 11,
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 19,
+      "col": 6,
+      "name": "verse",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 20,
+          "expr": {
+            "type": "Literal",
+            "line": 20,
+            "col": 4,
+            "value": "Verse: Chorus sings in the language of machines"
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 21,
+          "expr": {
+            "type": "Literal",
+            "line": 21,
+            "col": 4,
+            "value": "Each voice a thread in the computational tapestry"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 23,
+      "col": 6,
+      "name": "coda",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 24,
+          "expr": {
+            "type": "Literal",
+            "line": 24,
+            "col": 4,
+            "value": "Coda: Self-hosting achieved - the language lives"
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 25,
+          "expr": {
+            "type": "Literal",
+            "line": 25,
+            "col": 4,
+            "value": "Forever recursive, forever evolving"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 27,
+      "col": 6,
+      "name": "count_down",
+      "params": [
+        {
+          "type": "Param",
+          "name": "n",
+          "type_hint": "int"
+        }
+      ],
+      "body": [
+        {
+          "type": "IfStmt",
+          "line": 28,
+          "condition": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Identifier",
+              "line": 28,
+              "col": 3,
+              "name": "n"
+            },
+            "op": ">",
+            "right": {
+              "type": "Literal",
+              "line": 28,
+              "col": 7,
+              "value": 0
+            }
+          },
+          "body": [
+            {
+              "type": "HumStmt",
+              "line": 29,
+              "expr": {
+                "type": "BinaryOp",
+                "left": {
+                  "type": "Literal",
+                  "line": 29,
+                  "col": 4,
+                  "value": "Counting: "
+                },
+                "op": "+",
+                "right": {
+                  "type": "Identifier",
+                  "line": 29,
+                  "col": 19,
+                  "name": "n"
+                }
+              }
+            },
+            {
+              "type": "CallStmt",
+              "line": 30,
+              "callee": "count_down",
+              "args": [
+                {
+                  "type": "BinaryOp",
+                  "left": {
+                    "type": "Identifier",
+                    "line": 30,
+                    "col": 11,
+                    "name": "n"
+                  },
+                  "op": "-",
+                  "right": {
+                    "type": "Literal",
+                    "line": 30,
+                    "col": 15,
+                    "value": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "else_body": [
+            {
+              "type": "HumStmt",
+              "line": 32,
+              "expr": {
+                "type": "Literal",
+                "line": 32,
+                "col": 4,
+                "value": "Ignition sequence complete"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

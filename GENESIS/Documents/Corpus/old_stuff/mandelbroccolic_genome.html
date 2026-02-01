@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandelbroccolic Audio Genome</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0c0c0c;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #e5e5e5;
+      display: flex;
+      height: 100vh;
+    }
+    #sidebar {
+      width: 260px;
+      background: #111;
+      padding: 20px;
+      box-sizing: border-box;
+      border-right: 1px solid #222;
+      overflow-y: auto;
+    }
+    #sidebar h2 {
+      margin-top: 0;
+      font-size: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #333;
+      color: #9ad892;
+    }
+    #sidebar a {
+      display: block;
+      color: #9ad892;
+      padding: 8px 0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    #sidebar a:hover {
+      color: #c0ffb9;
+    }
+    #main {
+      flex-grow: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .section {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+    h1 {
+      font-size: 28px;
+      margin-top: 0;
+      color: #9ad892;
+    }
+    h2 {
+      font-size: 22px;
+      color: #9ad892;
+      margin-top: 25px;
+      margin-bottom: 15px;
+    }
+    h3 {
+      font-size: 18px;
+      color: #c0ffb9;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: #151515;
+      border: 1px solid #222;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .artist-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .artist-item {
+      background: #1a1a1a;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #282828;
+    }
+    .constellation {
+      margin-bottom: 30px;
+    }
+    .mood-section {
+      margin-bottom: 25px;
+    }
+    ul {
+      line-height: 1.8;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <h2>Mandelbroccolic Dashboard</h2>
+    <a href="#" onclick="show('overview')">Overview</a>
+    <a href="#" onclick="show('patterns')">Deep Patterns</a>
+    <a href="#" onclick="show('constellations')">Artist Constellations</a>
+    <a href="#" onclick="show('moodbands')">Mood Bands</a>
+    <a href="#" onclick="show('predictive')">Predictive Influence Engine</a>
+    <a href="#" onclick="show('missing')">Missing Artists</a>
+  </div>
+
+  <div id="main">
+    <div id="overview" class="section active">
+      <h1>Audio Genome Overview</h1>
+      <div class="card">
+        <p>Welcome to your musical DNA blueprint — a living archive of sonic patterns, emotional territories, and creative architectures that define your listening universe.</p>
+        <p>This system maps the deep structures beneath your musical preferences: the recursive loops, the liminal spaces, the contradiction-as-beauty principle that runs through everything.</p>
+        <p><strong>Core Characteristics:</strong></p>
+        <ul>
+          <li>Preference for time-warping ambient architectures</li>
+          <li>Attraction to lo-fi decay and analog warmth</li>
+          <li>Deep comfort in drone, repetition, and trance-inducing patterns</li>
+          <li>Appreciation for beauty-in-melancholy and emotional complexity</li>
+          <li>Fascination with both chaos and mathematical precision</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="patterns" class="section">
+      <h1>Deep Patterns</h1>
+      
+      <div class="card">
+        <h3>Time Distortion & Longform Architecture</h3>
+        <p>You're drawn to music that bends time — pieces that make 20 minutes feel like 5, or 3 minutes feel eternal. This includes Eno-style ambient drift, Stars of the Lid's orchestral decay, and GAS's forest-depth loops.</p>
+      </div>
+
+      <div class="card">
+        <h3>Lo-Fi Aesthetics & Analog Decay</h3>
+        <p>There's a consistent preference for warmth over clinical precision: tape hiss, vinyl crackle, slightly degraded samples. Artists like Boards of Canada, The Caretaker, and William Basinski exemplify this beautifully damaged sound.</p>
+      </div>
+
+      <div class="card">
+        <h3>Repetition as Meditation</h3>
+        <p>Minimal techno (Plastikman, Basic Channel), drone (Tim Hecker, Éliane Radigue), and hypnotic house all share the same recursive DNA that locks your brain into trance states.</p>
+      </div>
+
+      <div class="card">
+        <h3>Melancholic Beauty</h3>
+        <p>Not sad music, but music that holds space for complex emotions: Max Richter's neo-classical gravitas, Grouper's fog-draped whispers, Fennesz's digital elegies.</p>
+      </div>
+
+      <div class="card">
+        <h3>Controlled Chaos</h3>
+        <p>You appreciate structure that contains wildness: Autechre's algorithmic storms, Aphex Twin's organized madness, Holly Herndon's AI-assisted experimentation.</p>
+      </div>
+    </div>
+
+    <div id="constellations" class="section">
+      <h1>Artist Constellations</h1>
+      
+      <div class="constellation">
+        <div class="card">
+          <h2>The Ambient Architects</h2>
+          <p>Pioneers and masters of spatial, time-expanding soundscapes</p>
+          <div class="artist-list">
+            <div class="artist-item">Brian Eno</div>
+            <div class="artist-item">Harold Budd</div>
+            <div class="artist-item">Stars of the Lid</div>
+            <div class="artist-item">Biosphere</div>
+            <div class="artist-item">GAS</div>
+            <div class="artist-item">Loscil</div>
+            <div class="artist-item">36</div>
+            <div class="artist-item">Celer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="constellation">
+        <div class="card">
+          <h2>The Memory Sculptors</h2>
+          <p>Artists working with nostalgia, decay, and hauntological themes</p>
+          <div class="artist-list">
+            <div class="artist-item">The Caretaker</div>
+            <div class="artist-item">William Basinski</div>
+            <div class="artist-item">Boards of Canada</div>
+            <div class="artist-item">Grouper</div>
+            <div class="artist-item">Belong</div>
+            <div class="artist-item">Leyland Kirby</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="constellation">
+        <div class="card">
+          <h2>The Glitch Mystics</h2>
+          <p>Digital decay, circuit-bent beauty, and textural experiments</p>
+          <div class="artist-list">
+            <div class="artist-item">Fennesz</div>
+            <div class="artist-item">Tim Hecker</div>
+            <div class="artist-item">Oval</div>
+            <div class="artist-item">Alva Noto</div>
+            <div class="artist-item">Ben Frost</div>
+            <div class="artist-item">Ryoji Ikeda</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="constellation">
+        <div class="card">
+          <h2>The Minimal Techno Monks</h2>
+          <p>Hypnotic, stripped-down techno for deep focus and trance</p>
+          <div class="artist-list">
+            <div class="artist-item">Plastikman</div>
+            <div class="artist-item">Basic Channel</div>
+            <div class="artist-item">Deepchord</div>
+            <div class="artist-item">Dettmann</div>
+            <div class="artist-item">Robert Hood</div>
+            <div class="artist-item">Porter Ricks</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="constellation">
+        <div class="card">
+          <h2>The IDM Alchemists</h2>
+          <p>Intelligent dance music that values texture and complexity</p>
+          <div class="artist-list">
+            <div class="artist-item">Autechre</div>
+            <div class="artist-item">Aphex Twin</div>
+            <div class="artist-item">Squarepusher</div>
+            <div class="artist-item">Plaid</div>
+            <div class="artist-item">µ-Ziq</div>
+            <div class="artist-item">Telefon Tel Aviv</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="constellation">
+        <div class="card">
+          <h2>The Neo-Classical Dreamers</h2>
+          <p>Contemporary classical with cinematic and emotional depth</p>
+          <div class="artist-list">
+            <div class="artist-item">Max Richter</div>
+            <div class="artist-item">Nils Frahm</div>
+            <div class="artist-item">Ólafur Arnalds</div>
+            <div class="artist-item">Jóhann Jóhannsson</div>
+            <div class="artist-item">A Winged Victory for the Sullen</div>
+            <div class="artist-item">Peter Broderick</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="constellation">
+        <div class="card">
+          <h2>The Drone Prophets</h2>
+          <p>Masters of sustained tones and sonic immersion</p>
+          <div class="artist-list">
+            <div class="artist-item">Éliane Radigue</div>
+            <div class="artist-item">Pauline Oliveros</div>
+            <div class="artist-item">La Monte Young</div>
+            <div class="artist-item">Barn Owl</div>
+            <div class="artist-item">Earth</div>
+            <div class="artist-item">Sunn O)))</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="constellation">
+        <div class="card">
+          <h2>The Future Sound Architects</h2>
+          <p>Cutting-edge experimentalists pushing boundaries</p>
+          <div class="artist-list">
+            <div class="artist-item">Holly Herndon</div>
+            <div class="artist-item">Arca</div>
+            <div class="artist-item">Oneohtrix Point Never</div>
+            <div class="artist-item">Jlin</div>
+            <div class="artist-item">Laurel Halo</div>
+            <div class="artist-item">Errorsmith</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="moodbands" class="section">
+      <h1>Mood Bands</h1>
+      <p>Your emotional weather zones — distinct sonic territories for different states of mind.</p>
+
+      <div class="mood-section">
+        <div class="card">
+          <h2>🌫️ Drift</h2>
+          <p>Weightless, floating, time-dissolving. For deep work or meditation.</p>
+          <p><strong>Soundtrack:</strong> Brian Eno, Stars of the Lid, Loscil, 36, Celer</p>
+        </div>
+      </div>
+
+      <div class="mood-section">
+        <div class="card">
+          <h2>✨ Liminal Glow</h2>
+          <p>The threshold space between states — neither here nor there. Beautiful uncertainty.</p>
+          <p><strong>Soundtrack:</strong> Grouper, The Caretaker, Belong, Fennesz, Biosphere</p>
+        </div>
+      </div>
+
+      <div class="mood-section">
+        <div class="card">
+          <h2>🕯️ Hollow Warmth</h2>
+          <p>Melancholic beauty. Nostalgic but not sentimental. Comfort in sadness.</p>
+          <p><strong>Soundtrack:</strong> Boards of Canada, William Basinski, Max Richter, Grouper</p>
+        </div>
+      </div>
+
+      <div class="mood-section">
+        <div class="card">
+          <h2>🔁 Recursive Calm</h2>
+          <p>Hypnotic repetition that induces trance. Meditative techno and minimal loops.</p>
+          <p><strong>Soundtrack:</strong> Plastikman, Basic Channel, Deepchord, GAS, Robert Hood</p>
+        </div>
+      </div>
+
+      <div class="mood-section">
+        <div class="card">
+          <h2>⚡ Controlled Storm</h2>
+          <p>Organized chaos. Complexity that rewards attention. Energy without aggression.</p>
+          <p><strong>Soundtrack:</strong> Autechre, Aphex Twin, Tim Hecker, Ben Frost, Holly Herndon</p>
+        </div>
+      </div>
+
+      <div class="mood-section">
+        <div class="card">
+          <h2>🌌 Deep Space</h2>
+          <p>Vast, expansive, cosmically scaled. Music that makes rooms feel infinite.</p>
+          <p><strong>Soundtrack:</strong> Éliane Radigue, Stars of the Lid, Earth, Sunn O))), Biosphere</p>
+        </div>
+      </div>
+
+      <div class="mood-section">
+        <div class="card">
+          <h2>🎹 Cinematic Reverie</h2>
+          <p>Neo-classical beauty. Emotionally resonant but not manipulative.</p>
+          <p><strong>Soundtrack:</strong> Max Richter, Nils Frahm, Jóhann Jóhannsson, A Winged Victory for the Sullen</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="predictive" class="section">
+      <h1>Predictive Influence Engine</h1>
+      
+      <div class="card">
+        <h3>Future Phase Projections</h3>
+        <p>Based on your existing patterns, here are predicted musical territories you'll likely explore:</p>
+        
+        <ul>
+          <li><strong>Deep Dub Techno:</strong> The intersection of ambient and techno you already love. Artists like Echospace, CV313, Intrusion.</li>
+          <li><strong>Fourth World / Ambient Ethnography:</strong> Jon Hassell, Midori Takada, Alice Coltrane's later work.</li>
+          <li><strong>Modular Synthesis Experiments:</strong> Kaitlyn Aurelia Smith, Caterina Barbieri, Sarah Davachi.</li>
+          <li><strong>Dark Ambient / Industrial Ambient:</strong> Lustmord, Raison d'être, Aidan Baker.</li>
+          <li><strong>Japanese Ambient:</strong> Hiroshi Yoshimura, Satoshi Ashikawa, Inoyamaland.</li>
+          <li><strong>Kosmische Musik:</strong> Cluster, Harmonia, early Kraftwerk, Popol Vuh.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Creative DNA Signature</h3>
+        <p>If you were to create music, it would likely feature:</p>
+        <ul>
+          <li>Long-form structures (10+ minute pieces)</li>
+          <li>Layered field recordings and found sounds</li>
+          <li>Analog warmth with digital precision</li>
+          <li>Subtle melodic elements emerging from texture</li>
+          <li>Mathematical patterns made organic through imperfection</li>
+          <li>Slow evolution and patient development</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="missing" class="section">
+      <h1>Missing Artists</h1>
+      <p>Based on your patterns, these artists should be in your collection:</p>
+
+      <div class="card">
+        <h3>High Priority Additions</h3>
+        <ul>
+          <li><strong>Echospace / cv313:</strong> Deep dub techno that connects your ambient and minimal techno loves</li>
+          <li><strong>Jon Hassell:</strong> Fourth World pioneer, perfect bridge between ambient and world music</li>
+          <li><strong>Hiroshi Yoshimura:</strong> Japanese ambient master, pristine and meditative</li>
+          <li><strong>Sarah Davachi:</strong> Contemporary drone and minimalism, organ-based beauty</li>
+          <li><strong>Caterina Barbieri:</strong> Modular synthesis patterns, mathematical yet emotional</li>
+          <li><strong>Lawrence English:</strong> Australian sound artist, dense ambient textures</li>
+          <li><strong>Deathprod:</strong> Dark ambient with metallic decay</li>
+          <li><strong>Rafael Anton Irisarri:</strong> Cinematic ambient, emotional depth</li>
+          <li><strong>Arovane:</strong> Melodic IDM with ambient leanings</li>
+          <li><strong>Pole:</strong> Glitch-dub minimalism</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Deep Cuts & Discoveries</h3>
+        <ul>
+          <li><strong>Huerco S. / Pendant:</strong> Lo-fi house and ambient techno</li>
+          <li><strong>Stephan Mathieu:</strong> Microsound and processed acoustics</li>
+          <li><strong>Taylor Deupree:</strong> 12k label aesthetic, minimal glitch</li>
+          <li><strong>Marcus Fischer:</strong> Tape loops and field recordings</li>
+          <li><strong>Chihei Hatakeyama:</strong> Japanese ambient guitar textures</li>
+          <li><strong>Sawako:</strong> Glitch and micro-ambient from Japan</li>
+          <li><strong>Marsen Jules:</strong> Romantic ambient with classical influences</li>
+          <li><strong>Shuttle358:</strong> Microscopic ambient techno</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Label Diving</h3>
+        <p>Explore these labels for consistent quality matches:</p>
+        <ul>
+          <li><strong>12k:</strong> Microsound, minimal ambient</li>
+          <li><strong>Kranky:</strong> Atmospheric, experimental</li>
+          <li><strong>Touch:</strong> Sound art and experimental ambient</li>
+          <li><strong>Ultimae:</strong> Psychill and ambient techno</li>
+          <li><strong>Kompakt:</strong> Minimal techno and ambient pop</li>
+          <li><strong>Room40:</strong> Australian experimental and ambient</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function show(section) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(section).classList.add('active');
+    }
+  </script>
+</body>
+</html>

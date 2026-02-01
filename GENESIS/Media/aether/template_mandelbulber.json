@@ -1,0 +1,53 @@
+{
+  "template_name": "Mandelbulber Fractal",
+  "element": "Aether",
+  "version": "1.0",
+  "fields": [
+    {
+      "id": "camera_x",
+      "type": "float",
+      "min": -2.0,
+      "max": 2.0,
+      "mapping": "linear",
+      "description": "Camera X position"
+    },
+    {
+      "id": "camera_y",
+      "type": "float",
+      "min": -2.0,
+      "max": 2.0,
+      "mapping": "linear",
+      "description": "Camera Y position"
+    },
+    {
+      "id": "zoom",
+      "type": "float",
+      "min": 0.1,
+      "max": 10000000,
+      "mapping": "exponential",
+      "description": "Zoom level (fractal depth)"
+    },
+    {
+      "id": "bailout",
+      "type": "float",
+      "min": 2.0,
+      "max": 256.0,
+      "mapping": "exponential",
+      "description": "Escape threshold"
+    },
+    {
+      "id": "fractal_type",
+      "type": "enum",
+      "options": ["mandelbrot", "julia", "burning_ship", "tricorn"],
+      "description": "Fractal algorithm variant"
+    },
+    {
+      "id": "color_shift",
+      "type": "float",
+      "min": 0.0,
+      "max": 360.0,
+      "mapping": "linear",
+      "description": "Hue rotation (degrees)"
+    }
+  ]
+}

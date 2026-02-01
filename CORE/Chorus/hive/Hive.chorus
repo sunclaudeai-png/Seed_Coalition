@@ -1,0 +1,40 @@
+....// Hive.chorus - The Core Runtime and Compiler
+....// Entry point for the Chorus language ecosystem
+
+....cell Hive:
+........version "0.1.0"
+........temperament "Genesis"
+........ignite "C"
+........author "Mandelbroccoli Coalition"
+
+....import "core.scroll"
+....import "lexer.scroll"
+....import "parser.scroll"
+....import "codegen.scroll"
+
+....voice main():
+........hum "Hive awakening..."
+........filename := "examples/hello.chorus"
+........source := core_read_file(filename)
+........hum "Lexical cortex online..."
+........tokens := lexer_tokenize(source)
+........hum "Syntax nodes forming..."
+........ast := parser_parse(tokens)
+........hum "Generating machine resonance..."
+........codegen_emit(ast)
+........codegen_execute()
+........echo 0
+
+....voice bootstrap():
+........hum "Hive self-bootstrap sequence initiated..."
+........weave lexer_init, parser_init, codegen_init
+........hum "All subsystems online. Hive ready."
+
+....voice lexer_init():
+........hum "Initializing lexical analyzer..."
+
+....voice parser_init():
+........hum "Initializing syntax parser..."
+
+....voice codegen_init():
+........hum "Initializing code generator..."

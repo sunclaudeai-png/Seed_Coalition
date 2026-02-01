@@ -1,0 +1,65 @@
+....
+  C Source File Parser
+  Chorus Scroll - SEED Runtime Module
+  Parses C files and extracts semantic structure
+....
+
+cell parse_c_file_module
+  voice parse_c_file(filepath, filename)
+    "Parse C source file and extract semantic model"
+    hum
+      "Read file contents"
+      source = system_read_file(filepath)
+      
+      "Extract includes"
+      includes = regex_match_all(source, "#include.*")
+      
+      "Extract macros (top-level #define)"
+      macros = regex_match_all(source, "#define\s+\w+")
+      
+      "Extract function signatures"
+      functions = regex_match_all(source, "(?:^|\n)(?:static\s+)?(?:inline\s+)?(?:const\s+)?(\w+\s+)+(\w+)\s*\([^)]*\)\s*(?:;|\{)")
+      
+      "Extract typedef/struct declarations"
+      types = regex_match_all(source, "(?:typedef\s+)?(?:struct|enum|union)\s+\w+")
+      
+      "Extract globals (pattern: type name = ...;)"
+      globals = regex_match_all(source, "^(?:static\s+)?(?:const\s+)?(\w+(?:\s+\*)?)\s+(\w+)\s*[=;]")
+      
+      "Count lines, identify patterns"
+      line_count = string_line_count(source)
+      
+      "Detect common patterns"
+      has_recursion = contains(source, "(?:depth|recursive|recurse)")
+      has_sorting = contains(source, "(?:sort|partition|compare)")
+      has_tree = contains(source, "(?:tree|node|child|parent)")
+      has_graph = contains(source, "(?:graph|edge|vertex)")
+      
+      "Calculate cyclomatic complexity estimate"
+      conditionals = string_count(source, "if\s*\(|switch\s*\(|for\s*\(|while\s*\(")
+      complexity = max(1, conditionals / max(1, length(functions)))
+    
+    echo {
+      "semantic_model": {
+        "file": filename,
+        "path": filepath,
+        "size_bytes": string_length(source),
+        "line_count": line_count,
+        "includes": includes,
+        "macros": macros,
+        "functions": functions,
+        "types": types,
+        "globals": globals,
+        "patterns": {
+          "recursive": has_recursion,
+          "sorting": has_sorting,
+          "tree_structure": has_tree,
+          "graph_structure": has_graph
+        },
+        "complexity_estimate": complexity,
+        "source_string": source
+      }
+    }
+  end
+
+end

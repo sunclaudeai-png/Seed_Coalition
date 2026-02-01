@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEED™ Pulse Engine | Mandelbroccolic Audio Genome</title>
+  <style>
+    /* --- STYLES UNCHANGED (TRIMMED FOR SANITY) --- */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0c0c0c;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #e5e5e5;
+      display: flex;
+      height: 100vh;
+    }
+    #sidebar { width: 280px; background: #111; padding: 20px; border-right: 1px solid #222; overflow-y: auto; }
+    #main { flex-grow: 1; padding: 40px; overflow-y: auto; }
+    .section { display: none; }
+    .section.active { display: block; }
+    h1 { color: #9ad892; margin-top: 0; }
+    .card { background: #151515; border: 1px solid #222; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .btn { background: #9ad892; color: #0c0c0c; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; }
+    .btn-secondary { background: #333; color: #e5e5e5; }
+    .output-block { display: none; margin-top: 20px; border: 2px solid #9ad892; padding: 20px; }
+    .output-block.visible { display: block; }
+    .cpod-code { font-family: 'Courier New', monospace; color: #c0ffb9; }
+  </style>
+</head>
+<body>
+
+<div id="sidebar">
+  <h2>🥦 SEED™ Pulse Engine</h2>
+  <a onclick="show('overview')">Overview</a>
+  <a onclick="show('logger')">Log Session</a>
+  <a onclick="show('archive')">Archive</a>
+</div>
+
+<div id="main">
+
+  <div id="overview" class="section active">
+    <h1>SEED™ Pulse Engine</h1>
+    <div class="card">If this page loads and clicking things works: congratulations, reality is stable.</div>
+  </div>
+
+  <div id="logger" class="section">
+    <h1>📝 Session Logger</h1>
+    <div class="card">
+      <form id="sessionForm">
+        <label>Session Name</label><br>
+        <input id="sessionName" required><br><br>
+
+        <label>Duration (minutes)</label><br>
+        <input id="duration" type="number" required><br><br>
+
+        <label>Verdict</label><br>
+        <select id="verdict">
+          <option value="excellent">Excellent</option>
+          <option value="mixed">Mixed</option>
+          <option value="avoid">Avoid</option>
+        </select><br><br>
+
+        <button class="btn" type="submit">Generate CPOD</button>
+        <button class="btn btn-secondary" type="button" onclick="resetForm()">Clear</button>
+      </form>
+
+      <div id="output" class="output-block">
+        <h3>CPOD Generated</h3>
+        <div id="outputContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="archive" class="section">
+    <h1>Session Archive</h1>
+    <div id="archiveList"></div>
+  </div>
+
+</div>
+
+<script>
+/* ==============================
+   SEED™ PULSE ENGINE — FIXED CORE
+   ============================== */
+
+// --- NAV ---
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+
+// --- UTILITIES ---
+function generateSeed(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = ((h << 5) - h) + str.charCodeAt(i);
+    h |= 0;
+  }
+  return Math.abs(h);
+}
+
+function disemvowel(str) {
+  return str.replace(/[aeiou\s]/gi, '').toLowerCase().slice(0, 10);
+}
+
+// --- STORAGE ---
+function loadArchive() {
+  return JSON.parse(localStorage.getItem('seed_archive') || '[]');
+}
+
+function saveArchive(data) {
+  localStorage.setItem('seed_archive', JSON.stringify(data));
+}
+
+function renderArchive() {
+  const list = document.getElementById('archiveList');
+  list.innerHTML = '';
+  loadArchive().forEach(e => {
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = `<div class="cpod-code">${e.cpod}</div><div>${e.name} — ${e.duration}m</div>`;
+    list.appendChild(d);
+  });
+}
+
+function resetForm() {
+  document.getElementById('sessionForm').reset();
+  document.getElementById('output').classList.remove('visible');
+}
+
+// --- MAIN LOGIC (WAIT FOR DOM) ---
+document.addEventListener('DOMContentLoaded', () => {
+  renderArchive();
+
+  document.getElementById('sessionForm').addEventListener('submit', e => {
+    e.preventDefault();
+
+    const name = sessionName.value;
+    const duration = durationInput = document.getElementById('duration').value;
+    const verdict = document.getElementById('verdict').value;
+
+    let level = duration > 120 ? 'l8' : duration < 30 ? 'l1' : 'l3';
+    const cns = disemvowel(name);
+    const seed = (generateSeed(name + duration) % 900000) + 100000;
+    const iso = verdict === 'avoid' ? 9 : verdict === 'mixed' ? 3 : 1;
+
+    const cpod = `mb_cpd_${level}-${cns}_${seed}(${iso})`;
+
+    const entry = { cpod, name, duration, verdict, date: new Date().toISOString() };
+    const archive = loadArchive();
+    archive.unshift(entry);
+    saveArchive(archive);
+
+    outputContent.innerHTML = `<div class="cpod-code">${cpod}</div>`;
+    output.classList.add('visible');
+
+    renderArchive();
+  });
+});
+</script>
+
+</body>
+</html>

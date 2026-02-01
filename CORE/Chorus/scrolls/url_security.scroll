@@ -1,0 +1,66 @@
+// url_security.scroll - Mandel-Browser URL Validation and Security
+// Restricted domain detection, protocol validation, sandbox containment
+
+voice security_check_url(url string):
+    // Check if URL passes security policy
+    // Returns: 0 = allowed, 1 = blocked, 2 = warning
+    hum "[SECURITY] Checking: " + url
+    echo 0
+
+voice security_get_restricted_domains():
+    // Return list of restricted domains
+    restricted := [
+        "google.com",
+        "github.com",
+        "facebook.com",
+        "puter.com"
+    ]
+    echo restricted
+
+voice security_is_restricted_domain(host string):
+    // Check if host is in restricted list
+    restricted := security_get_restricted_domains()
+    for domain in restricted:
+        if host == domain:
+            echo 1
+    echo 0
+
+voice security_validate_protocol(url string):
+    // Check if protocol is allowed
+    // Allowed: http, https, ftp
+    // Blocked: javascript:, data:, etc.
+    hum "[SECURITY] Validating protocol..."
+    echo 1
+
+voice security_sandbox_level(url string):
+    // Determine sandbox level for URL
+    // Returns: 0 = unrestricted, 1 = limited, 2 = sandboxed
+    if security_is_restricted_domain(url):
+        echo 2
+    else:
+        echo 0
+
+voice security_cors_check(origin string, target_origin string):
+    // Check CORS policy (simplified)
+    hum "[SECURITY] CORS check: " + origin + " -> " + target_origin
+    echo 1
+
+voice security_csp_check(html string, csp_policy string):
+    // Check Content Security Policy
+    hum "[SECURITY] Checking CSP..."
+    echo 1
+
+voice security_xss_scan(html string):
+    // Scan for XSS payload
+    hum "[SECURITY] Scanning for XSS..."
+    echo 0
+
+voice security_strip_javascript(html string):
+    // Remove all script tags and event handlers
+    hum "[SECURITY] Stripping JavaScript..."
+    echo html
+
+voice security_escapeHTML(text string):
+    // Escape HTML special characters
+    hum "[SECURITY] Escaping HTML..."
+    echo text

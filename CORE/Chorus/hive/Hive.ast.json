@@ -1,0 +1,313 @@
+{
+  "type": "Program",
+  "nodes": [
+    {
+      "type": "CellDecl",
+      "line": 4,
+      "col": 5,
+      "name": "Hive",
+      "metadata": [
+        {
+          "type": "MetaStmt",
+          "line": 5,
+          "key": "version",
+          "value": "0.1.0"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 6,
+          "key": "temperament",
+          "value": "Genesis"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 7,
+          "key": "ignite",
+          "value": "C"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 8,
+          "key": "author",
+          "value": "Mandelbroccoli Coalition"
+        }
+      ]
+    },
+    {
+      "type": "ImportStmt",
+      "line": 10,
+      "path": "core.scroll"
+    },
+    {
+      "type": "ImportStmt",
+      "line": 11,
+      "path": "lexer.scroll"
+    },
+    {
+      "type": "ImportStmt",
+      "line": 12,
+      "path": "parser.scroll"
+    },
+    {
+      "type": "ImportStmt",
+      "line": 13,
+      "path": "codegen.scroll"
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 15,
+      "col": 6,
+      "name": "main",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 16,
+          "expr": {
+            "type": "Literal",
+            "line": 16,
+            "col": 4,
+            "value": "Hive awakening..."
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 17,
+          "target": "filename",
+          "value": {
+            "type": "Literal",
+            "line": 17,
+            "col": 12,
+            "value": "examples/hello.chorus"
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 18,
+          "target": "source",
+          "value": {
+            "type": "CallExpr",
+            "line": 18,
+            "col": 10,
+            "callee": "core_read_file",
+            "args": [
+              {
+                "type": "Identifier",
+                "line": 18,
+                "col": 25,
+                "name": "filename"
+              }
+            ]
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 19,
+          "expr": {
+            "type": "Literal",
+            "line": 19,
+            "col": 4,
+            "value": "Lexical cortex online..."
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 20,
+          "target": "tokens",
+          "value": {
+            "type": "CallExpr",
+            "line": 20,
+            "col": 10,
+            "callee": "lexer_tokenize",
+            "args": [
+              {
+                "type": "Identifier",
+                "line": 20,
+                "col": 25,
+                "name": "source"
+              }
+            ]
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 21,
+          "expr": {
+            "type": "Literal",
+            "line": 21,
+            "col": 4,
+            "value": "Syntax nodes forming..."
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 22,
+          "target": "ast",
+          "value": {
+            "type": "CallExpr",
+            "line": 22,
+            "col": 7,
+            "callee": "parser_parse",
+            "args": [
+              {
+                "type": "Identifier",
+                "line": 22,
+                "col": 20,
+                "name": "tokens"
+              }
+            ]
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 23,
+          "expr": {
+            "type": "Literal",
+            "line": 23,
+            "col": 4,
+            "value": "Generating machine resonance..."
+          }
+        },
+        {
+          "type": "CallStmt",
+          "line": 24,
+          "callee": "codegen_emit",
+          "args": [
+            {
+              "type": "Identifier",
+              "line": 24,
+              "col": 13,
+              "name": "ast"
+            }
+          ]
+        },
+        {
+          "type": "CallStmt",
+          "line": 25,
+          "callee": "codegen_execute",
+          "args": []
+        },
+        {
+          "type": "EchoStmt",
+          "line": 26,
+          "expr": {
+            "type": "Literal",
+            "line": 26,
+            "col": 5,
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 28,
+      "col": 6,
+      "name": "bootstrap",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 29,
+          "expr": {
+            "type": "Literal",
+            "line": 29,
+            "col": 4,
+            "value": "Hive self-bootstrap sequence initiated..."
+          }
+        },
+        {
+          "type": "WeaveStmt",
+          "line": 30,
+          "targets": [
+            {
+              "type": "Identifier",
+              "line": 30,
+              "col": 6,
+              "name": "lexer_init"
+            },
+            {
+              "type": "Identifier",
+              "line": 30,
+              "col": 18,
+              "name": "parser_init"
+            },
+            {
+              "type": "Identifier",
+              "line": 30,
+              "col": 31,
+              "name": "codegen_init"
+            }
+          ]
+        },
+        {
+          "type": "HumStmt",
+          "line": 31,
+          "expr": {
+            "type": "Literal",
+            "line": 31,
+            "col": 4,
+            "value": "All subsystems online. Hive ready."
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 33,
+      "col": 6,
+      "name": "lexer_init",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 34,
+          "expr": {
+            "type": "Literal",
+            "line": 34,
+            "col": 4,
+            "value": "Initializing lexical analyzer..."
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 36,
+      "col": 6,
+      "name": "parser_init",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 37,
+          "expr": {
+            "type": "Literal",
+            "line": 37,
+            "col": 4,
+            "value": "Initializing syntax parser..."
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 39,
+      "col": 6,
+      "name": "codegen_init",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 40,
+          "expr": {
+            "type": "Literal",
+            "line": 40,
+            "col": 4,
+            "value": "Initializing code generator..."
+          }
+        }
+      ]
+    }
+  ]
+}

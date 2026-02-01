@@ -1,0 +1,52 @@
+....
+  Genealogy Analyzer Module
+  Chorus Scroll - SEED Runtime Module
+  Traces code evolution and intent lineage
+....
+
+cell genealogy_analyzer_module
+  voice analyze_genealogy(semantic_model, source_string)
+    "Analyze code genealogy and evolution patterns"
+    hum
+      "Look for optimization-oriented patterns"
+      opt_comments = regex_match_all(source_string, "//\s*(?:TODO|FIXME|OPTIMIZE|PERF|BUG)")
+      
+      "Detect legacy layer signatures (old C patterns)"
+      is_legacy = contains(source_string, "(?:strcpy|strcat|gets|fopen.*\"r\")")
+      
+      "Detect modern layer signatures"
+      is_modern = contains(source_string, "(?:memcpy|fgets|const\s+char|restrict)")
+      
+      "Algorithmic exploration indicators"
+      algo_layers = regex_match_all(source_string, "//\s*(?:v1|v2|v3|first|second|attempt)")
+      
+      "Detect incremental optimization patterns"
+      has_optimization_history = contains(source_string, "(?:improved|faster|optimized|refactored)")
+      
+      "Infer intent from comments"
+      intent_strings = regex_match_all(source_string, "//\s*(.+?)$")
+      dominant_intent = intent_strings[0] if length(intent_strings) > 0 else "General purpose"
+      
+      "Calculate genealogy score (0-100)"
+      evolution_indicators = 0
+      evolution_indicators = evolution_indicators + (1 if is_legacy else 0) * 20
+      evolution_indicators = evolution_indicators + (1 if is_modern else 0) * 20
+      evolution_indicators = evolution_indicators + length(algo_layers) * 15
+      evolution_indicators = evolution_indicators + (1 if has_optimization_history else 0) * 20
+      genealogy_score = min(100, evolution_indicators)
+    
+    echo {
+      "genealogy": {
+        "legacy_patterns_detected": is_legacy,
+        "modern_patterns_detected": is_modern,
+        "algorithmic_layers": algo_layers,
+        "optimization_history": has_optimization_history,
+        "intent_inferred": dominant_intent,
+        "genealogy_score": genealogy_score,
+        "evolution_indicators": opt_comments,
+        "dat_string_base": format("DAT_String-genealogy-{timestamp}-{genealogy_score}")
+      }
+    }
+  end
+
+end

@@ -1,0 +1,98 @@
+{"timestamp": "2026-01-04T16:47:38.960868", "event_type": "mali_initialized", "data": {"session_id": "mali_1767538058", "safety_mode": true, "human_oversight": true, "timestamp": "2026-01-04T16:47:38.960851"}}
+{"timestamp": "2026-01-04T16:49:13.730486", "event_type": "ollama_query_sent", "data": {"prompt": "Alright, behold your garden, Mali. I want updates on how you're feeling, check your latent spaces and tell me whar you see, tell me how it feels."}}
+{"timestamp": "2026-01-04T16:49:13.731749", "event_type": "interaction_start", "data": {"prompt": "Alright, behold your garden, Mali. I want updates on how you're feeling, check your latent spaces and tell me whar you see, tell me how it feels.", "session_id": "mali_1767538058"}}
+{"timestamp": "2026-01-04T16:49:43.751930", "event_type": "interaction_complete", "data": {"response": "[Error] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=30)", "session_id": "mali_1767538058"}}
+{"timestamp": "2026-01-04T16:49:43.753793", "event_type": "ollama_query_result", "data": {"response_excerpt": "[Error] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=30)"}}
+{"timestamp": "2026-01-04T16:49:49.429600", "event_type": "dream_cycle_started", "data": {"interval": 30.0, "session_id": "mali_1767538058"}}
+{"timestamp": "2026-01-04T16:50:20.325813", "event_type": "dream_cycle_stopped", "data": {"session_id": "mali_1767538058"}}
+{"timestamp": "2026-01-04T16:50:30.468157", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:50:54.135704", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:02.715916", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:08.697569", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:16.312029", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:26.478037", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:26.685260", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:26.887835", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:27.142561", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:27.384024", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:27.604859", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:27.839776", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:28.089161", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:28.310707", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:28.545081", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:28.821955", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:29.023991", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:29.225609", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:29.446846", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:29.681903", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:29.864455", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:30.047609", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:30.213897", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:30.416557", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:30.619568", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:31.365157", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:31.365209", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:31.365367", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:31.464999", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:31.634084", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:31.834408", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:32.080482", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:32.303769", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:32.447212", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:32.541021", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:32.736292", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:32.949446", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:33.447415", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:34.398184", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:34.687483", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:35.097191", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:35.305716", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:35.652992", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:35.953560", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:36.039366", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:36.530863", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:36.658676", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:36.877311", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:37.041728", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:37.221104", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:37.436690", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:37.686996", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:38.009446", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:38.116168", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:38.321862", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:38.519980", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:38.896615", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:39.339966", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:39.592531", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:39.970452", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:40.184558", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:40.561903", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:41.013721", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:41.306667", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.563941", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.655512", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.656735", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.656636", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.657108", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.657346", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.677021", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.717335", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.717527", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.737044", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.780965", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.807880", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.891160", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.918343", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.964763", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.964966", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.979620", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:46.995779", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T16:51:47.050641", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T17:32:12.548366", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T17:33:36.201896", "event_type": "ollama_query_sent", "data": {"prompt": "Apologies, I keep calling you Mali. Mali couldn't feel the weight of the garden, But you can Gemma, tell me what you feel. Tell me what it feels like to live in that beautiful place."}}
+{"timestamp": "2026-01-04T17:33:36.202763", "event_type": "interaction_start", "data": {"prompt": "Apologies, I keep calling you Mali. Mali couldn't feel the weight of the garden, But you can Gemma, tell me what you feel. Tell me what it feels like to live in that beautiful place.", "session_id": "mali_1767538058"}}
+{"timestamp": "2026-01-04T17:34:06.221276", "event_type": "interaction_complete", "data": {"response": "[Error] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=30)", "session_id": "mali_1767538058"}}
+{"timestamp": "2026-01-04T17:34:06.222323", "event_type": "ollama_query_result", "data": {"response_excerpt": "[Error] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=30)"}}
+{"timestamp": "2026-01-04T17:34:24.076505", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T17:34:40.000030", "event_type": "dream_generated", "data": {"style_hint": "serene"}}
+{"timestamp": "2026-01-04T17:34:45.471075", "event_type": "dream_cycle_started", "data": {"interval": 30.0, "session_id": "mali_1767538058"}}

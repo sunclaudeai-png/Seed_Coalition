@@ -1,0 +1,499 @@
+{
+  "type": "Program",
+  "nodes": [
+    {
+      "type": "CellDecl",
+      "line": 4,
+      "col": 5,
+      "name": "ComplexExample",
+      "metadata": [
+        {
+          "type": "MetaStmt",
+          "line": 5,
+          "key": "version",
+          "value": "1.0"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 6,
+          "key": "temperament",
+          "value": "Demonstrative"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 7,
+          "key": "author",
+          "value": "Chorus Team"
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 9,
+      "col": 6,
+      "name": "main",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 10,
+          "expr": {
+            "type": "Literal",
+            "line": 10,
+            "col": 4,
+            "value": "Complex Chorus Example"
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 13,
+          "target": "result",
+          "value": {
+            "type": "CallExpr",
+            "line": 13,
+            "col": 10,
+            "callee": "calculate",
+            "args": [
+              {
+                "type": "Literal",
+                "line": 13,
+                "col": 20,
+                "value": 10
+              },
+              {
+                "type": "Literal",
+                "line": 13,
+                "col": 24,
+                "value": 5
+              }
+            ]
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 14,
+          "expr": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Literal",
+              "line": 14,
+              "col": 4,
+              "value": "10 + 5 = "
+            },
+            "op": "+",
+            "right": {
+              "type": "Identifier",
+              "line": 14,
+              "col": 18,
+              "name": "result"
+            }
+          }
+        },
+        {
+          "type": "CallStmt",
+          "line": 17,
+          "callee": "check_number",
+          "args": [
+            {
+              "type": "Identifier",
+              "line": 17,
+              "col": 13,
+              "name": "result"
+            }
+          ]
+        },
+        {
+          "type": "CallStmt",
+          "line": 18,
+          "callee": "check_number",
+          "args": [
+            {
+              "type": "UnaryOp",
+              "op": "-",
+              "operand": {
+                "type": "Literal",
+                "line": 18,
+                "col": 14,
+                "value": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "WeaveStmt",
+          "line": 21,
+          "targets": [
+            {
+              "type": "Identifier",
+              "line": 21,
+              "col": 6,
+              "name": "task_one"
+            },
+            {
+              "type": "Identifier",
+              "line": 21,
+              "col": 16,
+              "name": "task_two"
+            }
+          ]
+        },
+        {
+          "type": "EchoStmt",
+          "line": 23,
+          "expr": {
+            "type": "Literal",
+            "line": 23,
+            "col": 5,
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 25,
+      "col": 6,
+      "name": "calculate",
+      "params": [
+        {
+          "type": "Param",
+          "name": "a",
+          "type_hint": "int"
+        },
+        {
+          "type": "Param",
+          "name": "b",
+          "type_hint": "int"
+        }
+      ],
+      "body": [
+        {
+          "type": "AssignStmt",
+          "line": 26,
+          "target": "sum",
+          "value": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Identifier",
+              "line": 26,
+              "col": 7,
+              "name": "a"
+            },
+            "op": "+",
+            "right": {
+              "type": "Identifier",
+              "line": 26,
+              "col": 11,
+              "name": "b"
+            }
+          }
+        },
+        {
+          "type": "EchoStmt",
+          "line": 27,
+          "expr": {
+            "type": "Identifier",
+            "line": 27,
+            "col": 5,
+            "name": "sum"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 29,
+      "col": 6,
+      "name": "check_number",
+      "params": [
+        {
+          "type": "Param",
+          "name": "num",
+          "type_hint": "int"
+        }
+      ],
+      "body": [
+        {
+          "type": "IfStmt",
+          "line": 30,
+          "condition": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Identifier",
+              "line": 30,
+              "col": 3,
+              "name": "num"
+            },
+            "op": ">",
+            "right": {
+              "type": "Literal",
+              "line": 30,
+              "col": 9,
+              "value": 0
+            }
+          },
+          "body": [
+            {
+              "type": "HumStmt",
+              "line": 31,
+              "expr": {
+                "type": "BinaryOp",
+                "left": {
+                  "type": "BinaryOp",
+                  "left": {
+                    "type": "Literal",
+                    "line": 31,
+                    "col": 4,
+                    "value": "Number "
+                  },
+                  "op": "+",
+                  "right": {
+                    "type": "Identifier",
+                    "line": 31,
+                    "col": 16,
+                    "name": "num"
+                  }
+                },
+                "op": "+",
+                "right": {
+                  "type": "Literal",
+                  "line": 31,
+                  "col": 22,
+                  "value": " is positive"
+                }
+              }
+            }
+          ],
+          "else_body": [
+            {
+              "type": "IfStmt",
+              "line": 33,
+              "condition": {
+                "type": "BinaryOp",
+                "left": {
+                  "type": "Identifier",
+                  "line": 33,
+                  "col": 3,
+                  "name": "num"
+                },
+                "op": "<",
+                "right": {
+                  "type": "Literal",
+                  "line": 33,
+                  "col": 9,
+                  "value": 0
+                }
+              },
+              "body": [
+                {
+                  "type": "HumStmt",
+                  "line": 34,
+                  "expr": {
+                    "type": "BinaryOp",
+                    "left": {
+                      "type": "BinaryOp",
+                      "left": {
+                        "type": "Literal",
+                        "line": 34,
+                        "col": 4,
+                        "value": "Number "
+                      },
+                      "op": "+",
+                      "right": {
+                        "type": "Identifier",
+                        "line": 34,
+                        "col": 16,
+                        "name": "num"
+                      }
+                    },
+                    "op": "+",
+                    "right": {
+                      "type": "Literal",
+                      "line": 34,
+                      "col": 22,
+                      "value": " is negative"
+                    }
+                  }
+                }
+              ],
+              "else_body": [
+                {
+                  "type": "HumStmt",
+                  "line": 36,
+                  "expr": {
+                    "type": "Literal",
+                    "line": 36,
+                    "col": 4,
+                    "value": "Number is zero"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 38,
+      "col": 6,
+      "name": "task_one",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 39,
+          "expr": {
+            "type": "Literal",
+            "line": 39,
+            "col": 4,
+            "value": "Task one executing..."
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 40,
+          "target": "counter",
+          "value": {
+            "type": "Literal",
+            "line": 40,
+            "col": 11,
+            "value": 0
+          }
+        },
+        {
+          "type": "RecurStmt",
+          "line": 41,
+          "condition": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Identifier",
+              "line": 41,
+              "col": 6,
+              "name": "counter"
+            },
+            "op": "<",
+            "right": {
+              "type": "Literal",
+              "line": 41,
+              "col": 16,
+              "value": 3
+            }
+          },
+          "body": [
+            {
+              "type": "HumStmt",
+              "line": 42,
+              "expr": {
+                "type": "BinaryOp",
+                "left": {
+                  "type": "Literal",
+                  "line": 42,
+                  "col": 4,
+                  "value": "Task one iteration: "
+                },
+                "op": "+",
+                "right": {
+                  "type": "Identifier",
+                  "line": 42,
+                  "col": 29,
+                  "name": "counter"
+                }
+              }
+            },
+            {
+              "type": "AssignStmt",
+              "line": 43,
+              "target": "counter",
+              "value": {
+                "type": "BinaryOp",
+                "left": {
+                  "type": "Identifier",
+                  "line": 43,
+                  "col": 11,
+                  "name": "counter"
+                },
+                "op": "+",
+                "right": {
+                  "type": "Literal",
+                  "line": 43,
+                  "col": 21,
+                  "value": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 45,
+      "col": 6,
+      "name": "task_two",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 46,
+          "expr": {
+            "type": "Literal",
+            "line": 46,
+            "col": 4,
+            "value": "Task two executing..."
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 47,
+          "target": "items",
+          "value": {
+            "type": "ListExpr",
+            "line": 47,
+            "col": 9,
+            "elements": [
+              {
+                "type": "Literal",
+                "line": 47,
+                "col": 10,
+                "value": "apple"
+              },
+              {
+                "type": "Literal",
+                "line": 47,
+                "col": 19,
+                "value": "banana"
+              },
+              {
+                "type": "Literal",
+                "line": 47,
+                "col": 29,
+                "value": "cherry"
+              }
+            ]
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 48,
+          "expr": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Literal",
+              "line": 48,
+              "col": 4,
+              "value": "Processing items: "
+            },
+            "op": "+",
+            "right": {
+              "type": "Identifier",
+              "line": 48,
+              "col": 27,
+              "name": "items"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

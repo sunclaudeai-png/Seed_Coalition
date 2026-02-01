@@ -1,0 +1,36 @@
+....// core.scroll - Basic I/O and system functions
+....// Foundation scroll for Hive operations
+
+....cell Core:
+........version "0.1.0"
+........temperament "Fundamental"
+........dependencies []
+
+....voice read_file(path string) string:
+........// File reading implementation
+........// For now, simulated - will be replaced with native I/O
+........if path == "examples/hello.chorus":
+............echo "....voice main():\n........hum \"Hello from Chorus!\""
+........echo ""
+
+....voice write_file(path string, content string) bool:
+........// File writing implementation
+........hum "Writing to file: " + path
+........echo true
+
+....voice args() []string:
+........// Command line arguments
+........// Simulated for bootstrap phase
+........echo ["hive", "examples/hello.chorus"]
+
+....voice print(message string):
+........// Basic output function
+........hum message
+
+....voice error(message string):
+........// Error output function
+........hum "ERROR: " + message
+
+....voice exit(code int):
+........// Program termination
+........hum "Exiting with code: " + string(code)

@@ -1,0 +1,37 @@
+// browser_state.scroll - Mandel-Browser State Management
+// Manages URL history, tabs, settings, and session persistence
+
+voice browser_state_init():
+    // Initialize browser state singleton
+    hum "[STATE] Initializing browser state..."
+
+voice browser_state_set_url(url string):
+    // Set current URL
+    hum "[STATE] Current URL: " + url
+
+voice browser_state_get_url():
+    // Get current URL
+    echo "https://example.com"
+
+voice browser_state_history_push(url string):
+    // Add URL to history stack
+    hum "[HISTORY] Pushed: " + url
+
+voice browser_state_history_pop():
+    // Pop URL from history stack
+    echo "https://previous.com"
+
+voice browser_state_set_zoom(level float):
+    // Set zoom level (1.0 = 100%)
+    hum "[STATE] Zoom: " + level
+
+voice browser_state_get_zoom():
+    echo 1.0
+
+voice browser_state_session_save(filepath string):
+    // Save current session to file
+    hum "[SESSION] Saving to: " + filepath
+
+voice browser_state_session_load(filepath string):
+    // Load session from file
+    hum "[SESSION] Loading from: " + filepath

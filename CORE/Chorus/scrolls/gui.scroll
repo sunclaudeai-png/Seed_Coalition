@@ -1,0 +1,29 @@
+....// gui.scroll - GUI bindings for Chorus (PyQt6 wrapper)
+....cell GUI:
+........version "0.1.0"
+........temperament "Visual"
+........author "Hive Collective"
+
+....voice create_window(title string, width int, height int):
+........// Creates main application window
+........hum "Creating window: " + title
+
+....voice create_button(text string, x int, y int):
+........// Creates a button widget
+........hum "Button created: " + text
+
+....voice create_text_editor(x int, y int, width int, height int):
+........// Creates text editor widget
+........hum "Text editor created"
+
+....voice create_menu(title string):
+........// Creates menu bar
+........hum "Menu created: " + title
+
+....voice show_window():
+........// Display the window
+........hum "Window displayed"
+
+....voice run_event_loop():
+........// Start GUI event loop
+........hum "GUI event loop started"

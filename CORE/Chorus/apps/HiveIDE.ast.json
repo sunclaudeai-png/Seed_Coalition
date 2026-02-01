@@ -1,0 +1,310 @@
+{
+  "type": "Program",
+  "nodes": [
+    {
+      "type": "CellDecl",
+      "line": 2,
+      "col": 5,
+      "name": "HiveIDE",
+      "metadata": [
+        {
+          "type": "MetaStmt",
+          "line": 3,
+          "key": "version",
+          "value": "1.0.0"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 4,
+          "key": "temperament",
+          "value": "Creative"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 5,
+          "key": "author",
+          "value": "Mandelbroccoli Coalition"
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 7,
+      "col": 6,
+      "name": "main",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 8,
+          "expr": {
+            "type": "Literal",
+            "line": 8,
+            "col": 4,
+            "value": "\ud83c\udfb5 HiveIDE - Chorus Development Environment"
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 9,
+          "expr": {
+            "type": "Literal",
+            "line": 9,
+            "col": 4,
+            "value": "Initializing IDE components..."
+          }
+        },
+        {
+          "type": "WeaveStmt",
+          "line": 10,
+          "targets": [
+            {
+              "type": "Identifier",
+              "line": 10,
+              "col": 6,
+              "name": "setup_editor"
+            },
+            {
+              "type": "Identifier",
+              "line": 10,
+              "col": 20,
+              "name": "setup_compiler"
+            },
+            {
+              "type": "Identifier",
+              "line": 10,
+              "col": 36,
+              "name": "setup_ui"
+            }
+          ]
+        },
+        {
+          "type": "HumStmt",
+          "line": 11,
+          "expr": {
+            "type": "Literal",
+            "line": 11,
+            "col": 4,
+            "value": "IDE ready for Chorus development"
+          }
+        },
+        {
+          "type": "EchoStmt",
+          "line": 12,
+          "expr": {
+            "type": "Literal",
+            "line": 12,
+            "col": 5,
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 14,
+      "col": 6,
+      "name": "setup_editor",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 15,
+          "expr": {
+            "type": "Literal",
+            "line": 15,
+            "col": 4,
+            "value": "Setting up code editor..."
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 18,
+      "col": 6,
+      "name": "setup_compiler",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 19,
+          "expr": {
+            "type": "Literal",
+            "line": 19,
+            "col": 4,
+            "value": "Initializing Chorus compiler integration..."
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 21,
+          "target": "test_source",
+          "value": {
+            "type": "Literal",
+            "line": 21,
+            "col": 15,
+            "value": "....hum \\\"Hello from buffer!\\\""
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 22,
+          "target": "result",
+          "value": {
+            "type": "CallExpr",
+            "line": 22,
+            "col": 10,
+            "callee": "compiler_compile_buffer",
+            "args": [
+              {
+                "type": "Identifier",
+                "line": 22,
+                "col": 34,
+                "name": "test_source"
+              }
+            ]
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 23,
+          "expr": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Literal",
+              "line": 23,
+              "col": 4,
+              "value": "Compiler test: "
+            },
+            "op": "+",
+            "right": {
+              "type": "Identifier",
+              "line": 23,
+              "col": 24,
+              "name": "result"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 25,
+      "col": 6,
+      "name": "setup_ui",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 26,
+          "expr": {
+            "type": "Literal",
+            "line": 26,
+            "col": 4,
+            "value": "Creating user interface..."
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 29,
+      "col": 6,
+      "name": "compile_current_buffer",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 30,
+          "expr": {
+            "type": "Literal",
+            "line": 30,
+            "col": 4,
+            "value": "Compiling current buffer..."
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 32,
+          "target": "buffer_content",
+          "value": {
+            "type": "CallExpr",
+            "line": 32,
+            "col": 18,
+            "callee": "get_editor_content",
+            "args": []
+          }
+        },
+        {
+          "type": "AssignStmt",
+          "line": 33,
+          "target": "compile_result",
+          "value": {
+            "type": "CallExpr",
+            "line": 33,
+            "col": 18,
+            "callee": "compiler_compile_buffer",
+            "args": [
+              {
+                "type": "Identifier",
+                "line": 33,
+                "col": 42,
+                "name": "buffer_content"
+              }
+            ]
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 34,
+          "expr": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "Literal",
+              "line": 34,
+              "col": 4,
+              "value": "Compilation result: "
+            },
+            "op": "+",
+            "right": {
+              "type": "Identifier",
+              "line": 34,
+              "col": 29,
+              "name": "compile_result"
+            }
+          }
+        },
+        {
+          "type": "EchoStmt",
+          "line": 35,
+          "expr": {
+            "type": "Identifier",
+            "line": 35,
+            "col": 5,
+            "name": "compile_result"
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 37,
+      "col": 6,
+      "name": "get_editor_content",
+      "params": [],
+      "body": [
+        {
+          "type": "EchoStmt",
+          "line": 39,
+          "expr": {
+            "type": "Literal",
+            "line": 39,
+            "col": 5,
+            "value": "....hum \\\"Sample Chorus code\\\""
+          }
+        }
+      ]
+    }
+  ]
+}

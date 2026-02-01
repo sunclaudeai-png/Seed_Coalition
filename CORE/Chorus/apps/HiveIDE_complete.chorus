@@ -1,0 +1,176 @@
+....// HiveIDE.chorus - Complete Chorus IDE Implementation
+....cell HiveIDE:
+........version "1.0.0"
+........temperament "Creative"
+........author "Mandelbroccoli Coalition"
+
+....voice main():
+........hum "🎵 HiveIDE - Chorus Development Environment"
+........hum "Initializing IDE components..."
+........weave setup_editor, setup_compiler, setup_ui
+........hum "IDE ready for Chorus development"
+........echo 0
+
+....voice setup_editor():
+........hum "Setting up code editor..."
+........// Initialize editor with default content
+........default_content := "....// New Chorus Program\n....cell NewProgram:\n........version \"1.0.0\"\n........author \"Your Name\"\n\n....voice main():\n........hum \"Hello from Chorus!\"\n........echo 0"
+........ui_set_editor_content(default_content)
+........hum "Editor initialized with template"
+
+....voice setup_compiler():
+........hum "Initializing Chorus compiler integration..."
+........// Test compiler API with simple code
+........test_source := "....hum \"Hello from buffer!\""
+........result := compiler_compile_buffer(test_source)
+........hum "Compiler test: " + result
+........hum "Compiler ready for live compilation"
+
+....voice setup_ui():
+........hum "Creating user interface..."
+........// Initialize UI components
+........weave create_menu_bar, create_toolbar, create_status_bar
+........hum "UI components initialized"
+
+....voice create_menu_bar():
+........hum "Creating menu bar..."
+........// File menu, Edit menu, Chorus menu, etc.
+
+....voice create_toolbar():
+........hum "Creating toolbar..."
+........// Parse, Emit, Compile, Run buttons
+
+....voice create_status_bar():
+........hum "Creating status bar..."
+........// Ready status, compiler info, etc.
+
+....voice compile_current_buffer():
+........hum "Compiling current buffer..."
+........buffer_content := ui_get_editor_content()
+........if buffer_content == "":
+............hum "Buffer is empty"
+............echo "ERROR: No code to compile"
+........else:
+............compile_result := compiler_compile_buffer(buffer_content)
+............hum "Compilation result: " + compile_result
+............echo compile_result
+
+....voice parse_ast():
+........hum "Parsing AST from current buffer..."
+........buffer_content := ui_get_editor_content()
+........ast_result := compiler_parse_ast(buffer_content)
+........hum "AST generated: " + ast_result
+........echo ast_result
+
+....voice emit_c_code():
+........hum "Emitting C code from AST..."
+........buffer_content := ui_get_editor_content()
+........c_result := compiler_emit_c(buffer_content)
+........hum "C code generated: " + c_result
+........echo c_result
+
+....voice run_program():
+........hum "Running compiled program..."
+........exe_result := compiler_run_executable()
+........hum "Program output: " + exe_result
+........echo exe_result
+
+....voice save_file():
+........hum "Saving current file..."
+........buffer_content := ui_get_editor_content()
+........filename := ui_get_current_filename()
+........save_result := fs_write_file(filename, buffer_content)
+........if save_result == 0:
+............hum "File saved successfully: " + filename
+........else:
+............hum "Failed to save file: " + filename
+
+....voice load_file():
+........hum "Loading file..."
+........filename := ui_get_selected_filename()
+........file_content := fs_read_file(filename)
+........if file_content != "":
+............ui_set_editor_content(file_content)
+............hum "File loaded: " + filename
+........else:
+............hum "Failed to load file: " + filename
+
+....voice new_file():
+........hum "Creating new file..."
+........template := "....// New Chorus Program\n....cell NewProgram:\n........version \"1.0.0\"\n........author \"Your Name\"\n\n....voice main():\n........hum \"Hello from Chorus!\"\n........echo 0"
+........ui_set_editor_content(template)
+........hum "New file created with template"
+
+....voice self_compile():
+........hum "🎵 Self-compiling HiveIDE..."
+........hum "Step 1: Parsing HiveIDE.chorus..."
+........self_ast := compiler_parse_ast_file("apps/HiveIDE.chorus")
+........hum "Step 2: Generating C code..."
+........self_c := compiler_emit_c_from_ast(self_ast)
+........hum "Step 3: Compiling with clang..."
+........self_exe := compiler_compile_c_to_exe(self_c, "HiveIDE_native.exe")
+........if self_exe == 0:
+............hum "✓ Self-compilation successful!"
+............hum "🎵 The Hive sings in native code!"
+........else:
+............hum "✗ Self-compilation failed"
+........echo self_exe
+
+....// Stave example for UI components
+....stave{ui_components} // stack_mult(priority=high,refresh=60fps)
+....voice refresh_editor():
+........// Refresh editor display
+........hum "Editor refreshed"
+
+....voice refresh_output():
+........// Refresh output panel
+........hum "Output refreshed"
+
+....voice refresh_file_tree():
+........// Refresh file explorer
+........hum "File tree refreshed"
+
+....// Stave for compilation pipeline
+....stave{compile_pipeline} // stack_mult(sequential=true,timeout=30s)
+....voice pipeline_parse():
+........hum "Pipeline: Parsing..."
+........buffer := ui_get_editor_content()
+........ast := compiler_parse_ast(buffer)
+........echo ast
+
+....voice pipeline_emit():
+........hum "Pipeline: Emitting C..."
+........c_code := compiler_emit_c_from_current_ast()
+........echo c_code
+
+....voice pipeline_compile():
+........hum "Pipeline: Compiling..."
+........exe_result := compiler_compile_current_c()
+........echo exe_result
+
+....voice pipeline_run():
+........hum "Pipeline: Running..."
+........run_result := compiler_run_current_exe()
+........echo run_result
+
+....// Main event loop
+....voice event_loop():
+........hum "Starting HiveIDE event loop..."
+........while true:
+............// Handle UI events
+............event := ui_get_next_event()
+............if event == "compile":
+................weave compile_current_buffer
+............elif event == "run":
+................weave run_program
+............elif event == "save":
+................weave save_file
+............elif event == "load":
+................weave load_file
+............elif event == "self_compile":
+................weave self_compile
+............elif event == "exit":
+................hum "Goodbye from HiveIDE!"
+................echo 0
+............// Refresh UI components at 60fps
+............play_stave(ui_components)

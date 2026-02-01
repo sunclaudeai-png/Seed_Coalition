@@ -1,0 +1,32 @@
+....// symphony.chorus - First True Chorus Application
+....// Demonstrates recursion, weave, and hum in native compilation
+
+....cell Symphony:
+........version "0.3.0"
+........temperament "Poetic"
+........author "Mandelbroccoli Coalition"
+
+....voice main():
+........hum "🎵 Symphony begins..."
+........weave prelude, verse, coda
+........hum "🎵 Symphony complete."
+........echo 0
+
+....voice prelude():
+........hum "Prelude: The Hive awakens from silicon dreams"
+........count_down(3)
+
+....voice verse():
+........hum "Verse: Chorus sings in the language of machines"
+........hum "Each voice a thread in the computational tapestry"
+
+....voice coda():
+........hum "Coda: Self-hosting achieved - the language lives"
+........hum "Forever recursive, forever evolving"
+
+....voice count_down(n int):
+........if n > 0:
+............hum "Counting: " + n
+............count_down(n - 1)
+........else:
+............hum "Ignition sequence complete"

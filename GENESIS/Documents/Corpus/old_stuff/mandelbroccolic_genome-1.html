@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEED™ Pulse Engine | Mandelbroccolic Audio Genome</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0c0c0c;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #e5e5e5;
+      display: flex;
+      height: 100vh;
+    }
+    #sidebar {
+      width: 280px;
+      background: #111;
+      padding: 20px;
+      border-right: 1px solid #222;
+      overflow-y: auto;
+    }
+    #sidebar h2 {
+      margin-top: 0;
+      font-size: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #333;
+      color: #9ad892;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    #sidebar .nav-section {
+      margin-bottom: 25px;
+    }
+    #sidebar .nav-label {
+      color: #666;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 15px 0 8px 0;
+      font-weight: 600;
+    }
+    #sidebar a {
+      display: block;
+      color: #9ad892;
+      padding: 8px 0;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    #sidebar a:hover {
+      color: #c0ffb9;
+    }
+    #main {
+      flex-grow: 1;
+      padding: 40px;
+      overflow-y: auto;
+    }
+    .section {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+    h1 {
+      font-size: 32px;
+      margin-top: 0;
+      color: #9ad892;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #888;
+      font-style: italic;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+    h2 {
+      font-size: 24px;
+      color: #9ad892;
+      margin-top: 35px;
+      margin-bottom: 15px;
+    }
+    h3 {
+      font-size: 18px;
+      color: #c0ffb9;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: #151515;
+      border: 1px solid #222;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .pillar-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #151515 100%);
+      border: 2px solid #9ad892;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+    .pillar-card h2 {
+      margin-top: 0;
+      color: #c0ffb9;
+    }
+    .pillar-label {
+      display: inline-block;
+      background: #9ad892;
+      color: #0c0c0c;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .artist-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .artist-item {
+      background: #1a1a1a;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #282828;
+    }
+    .constellation {
+      margin-bottom: 30px;
+    }
+    .mood-section {
+      margin-bottom: 25px;
+    }
+    ul {
+      line-height: 1.8;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .geometry-diagram {
+      background: #0a0a0a;
+      border: 1px solid #333;
+      padding: 30px;
+      border-radius: 8px;
+      text-align: center;
+      margin: 30px 0;
+      font-family: 'Courier New', monospace;
+    }
+    .geometry-diagram .node {
+      color: #9ad892;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    .geometry-diagram .arrow {
+      color: #666;
+      margin: 8px 0;
+    }
+    blockquote {
+      border-left: 3px solid #9ad892;
+      padding-left: 20px;
+      margin: 20px 0;
+      color: #aaa;
+      font-style: italic;
+    }
+    .warning {
+      background: #1a1515;
+      border-left: 4px solid #d89292;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+    .code-block {
+      background: #0a0a0a;
+      border: 1px solid #333;
+      padding: 15px;
+      border-radius: 5px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+    .registry-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+    .registry-table th {
+      background: #1a1a1a;
+      padding: 12px;
+      text-align: left;
+      border: 1px solid #333;
+      color: #9ad892;
+      font-weight: 600;
+    }
+    .registry-table td {
+      padding: 10px 12px;
+      border: 1px solid #222;
+      background: #151515;
+    }
+    .registry-table tr:hover td {
+      background: #1a1a1a;
+    }
+    .cpod-code {
+      color: #c0ffb9;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+    .form-container {
+      background: #151515;
+      border: 2px solid #9ad892;
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      color: #9ad892;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: #0a0a0a;
+      border: 1px solid #333;
+      color: #e5e5e5;
+      padding: 10px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #9ad892;
+    }
+    .checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      font-weight: normal;
+      color: #e5e5e5;
+      cursor: pointer;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+    .btn {
+      background: #9ad892;
+      color: #0c0c0c;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn:hover {
+      background: #c0ffb9;
+    }
+    .btn-secondary {
+      background: #333;
+      color: #e5e5e5;
+      margin-left: 10px;
+    }
+    .btn-secondary:hover {
+      background: #444;
+    }
+    .output-block {
+      background: #0a0a0a;
+      border: 2px solid #9ad892;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: none;
+    }
+    .output-block.visible {
+      display: block;
+    }
+    .output-block h3 {
+      margin-top: 0;
+      color: #9ad892;
+    }
+    .session-card {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .session-card h4 {
+      margin: 0 0 10px 0;
+      color: #c0ffb9;
+      font-size: 16px;
+    }
+    .session-meta {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .seed-badge {
+      display: inline-block;
+      background: #0a0a0a;
+      border: 1px solid #9ad892;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #9ad892;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .x-hybrid {
+      border-color: #d89292;
+      color: #d89292;
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <h2>🥦 SEED™ Pulse Engine</h2>
+    
+    <div class="nav-section">
+      <div class="nav-label">Foundation</div>
+      <a onclick="show('overview')">Overview</a>
+      <a onclick="show('pillars')">The Three Pillars</a>
+      <a onclick="show('seed-system')">SEED™ Architecture</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Session Management</div>
+      <a onclick="show('logger')">📝 Log Session</a>
+      <a onclick="show('archive')">Session Archive</a>
+      <a onclick="show('registry')">CPOD Registry</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Deep Structure</div>
+      <a onclick="show('patterns')">Deep Patterns</a>
+      <a onclick="show('constellations')">Artist Constellations</a>
+      <a onclick="show('moodbands')">Mood Bands</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Intelligence Layer</div>
+      <a onclick="show('predictive')">Predictive Engine</a>
+      <a onclick="show('missing')">Missing Artists</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Reference</div>
+      <a onclick="show('cpod')">CPOD Naming</a>
+      <a onclick="show('somnia')">Somnia Engine</a>
+    </div>
+  </div>
+
+  <div id="main">
+    <div id="overview" class="section active">
+      <h1>SEED™ Pulse Engine</h1>
+      <div class="subtitle">Universal creative substrate compiler — Pulse Element (Audio Domain)</div>
+      
+      <div class="card">
+        <p>This is not a playlist generator. This is not a recommendation engine.</p>
+        <p>This is a <strong>continuity engine for creative meaning</strong> — a navigable map of the deep structures, recurring states, and load-bearing principles that define how you listen, think, move, and create through sound.</p>
+        
+        <p><strong>What makes this different:</strong></p>
+        <ul>
+          <li><strong>Deterministic reproducibility:</strong> Every listening state has seed coordinates</li>
+          <li><strong>Cross-domain compatibility:</strong> Part of a four-Element system (Aether/Pulse/Logic/Mythos)</li>
+          <li><strong>Genealogical tracking:</strong> Sessions branch and evolve with parent/child relationships</li>
+          <li><strong>CPOD notation:</strong> Structural language for ineffable experiences</li>
+          <li><strong>Aesthetic neutrality:</strong> Tool-first, not brand-first</li>
+        </ul>
+
+        <p><strong>Current status:</strong> Private development. Building infrastructure before publication.</p>
+        <p><strong>Known by:</strong> 1× human, 1× chatbot, 1× actually good LLM.</p>
+      </div>
+
+      <div class="card">
+        <h3>Quick Start</h3>
+        <ul>
+          <li><strong>New here?</strong> Start with <a onclick="show('pillars')" style="color: #9ad892; cursor: pointer;">The Three Pillars</a></li>
+          <li><strong>Understand SEED™?</strong> Read <a onclick="show('seed-system')" style="color: #9ad892; cursor: pointer;">Architecture Overview</a></li>
+          <li><strong>Ready to log?</strong> Use the <a onclick="show('logger')" style="color: #9ad892; cursor: pointer;">Session Logger</a></li>
+          <li><strong>Browse data?</strong> Check <a onclick="show('registry')" style="color: #9ad892; cursor: pointer;">CPOD Registry</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="seed-system" class="section">
+      <h1>SEED™ Architecture</h1>
+      <div class="subtitle">Universal substrate for cross-media creative parameter orchestration</div>
+
+      <div class="card">
+        <h2>Core Concept</h2>
+        <p><strong>SEED™</strong> converts arbitrary integer inputs (0–666666) into structured, cross-disciplinary generative instructions through a four-Element hierarchy.</p>
+        
+        <p><strong>Key principles:</strong></p>
+        <ul>
+          <li><strong>Universality:</strong> Same seed, different outputs across disciplines</li>
+          <li><strong>Determinism:</strong> Identical seed + identical template = identical output</li>
+          <li><strong>Cross-modal compatibility:</strong> Values normalized and transposed per medium</li>
+          <li><strong>Extensibility:</strong> New Elements can be added without redesign</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>The Four Elements</h2>
+        
+        <h3>🎨 Aether (Visual / Image / Fractal / Shader)</h3>
+        <p><strong>Domain:</strong> Everything the eye can parse or distort</p>
+        <p><strong>Parameters:</strong> Mandelbulber params, shader uniforms, textures, color vectors, camera transforms, geometry distortion</p>
+        
+        <h3>🎧 Pulse (Audio / DSP / Synthesis / Mix)</h3>
+        <p><strong>Domain:</strong> Resonance, modulation, pitch, rhythm, noise</p>
+        <p><strong>Parameters:</strong> Oscillators, envelopes, filters, detune ratios, DSP routing, reverb/delay, spectral data, MIDI maps</p>
+        <p><strong>Status:</strong> <em>This genome is the Pulse Element implementation</em></p>
+        
+        <h3>💻 Logic (Code / DevOps / Systems)</h3>
+        <p><strong>Domain:</strong> Processes, architecture, flow, structure</p>
+        <p><strong>Parameters:</strong> Algorithms, behavior trees, DevOps pipelines, scripting logic, JSON/YAML configs, automation</p>
+        
+        <h3>📚 Mythos (Literary / Narrative / Lore)</h3>
+        <p><strong>Domain:</strong> Narrative structure, symbolism, tone</p>
+        <p><strong>Parameters:</strong> Characters, motifs, dialogue, archetypes, lore systems, scene pacing, poetic cadence</p>
+      </div>
+
+      <div class="card">
+        <h2>CPOD Notation System</h2>
+        
+        <h3>Standard Format</h3>
+        <div class="code-block">mb_cpd_l[N]-[cnsnnts]_[seed]([variant])</div>
+        
+        <p><strong>Example:</strong></p>
+        <div class="code-block">mb_cpd_l3-ktchnrv_410523(1)</div>
+        
+        <p><strong>Breaking it down:</strong></p>
+        <ul>
+          <li><code>mb_cpd</code> = mandelbroccolic CPOD namespace</li>
+          <li><code>l3</code> = hierarchy level (L1 = foundational, L10 = surface/accessible)</li>
+          <li><code>ktchnrv</code> = "kitchen rave" with vowels removed</li>
+          <li><code>410523</code> = seed integer</li>
+          <li><code>(1)</code> = isomer ID (variant within seed family)</li>
+        </ul>
+
+        <h3>Cross-Domain Hybrid Format (X-suffix)</h3>
+        <div class="code-block">mb_cpd_l[N]-[cnsnnts]_[seed]_[lore_seed]x([variant])</div>
+        
+        <p><strong>Example:</strong></p>
+        <div class="code-block">mb_cpd_l1-wtb_165498_375x(3)</div>
+        
+        <p>The <code>375x</code> indicates this CPOD works exceptionally well across domains. The <code>375</code> is the lore-backed instruction seed — see the lore index for narrative/symbolic overlay.</p>
+      </div>
+
+      <div class="card">
+        <h2>Hierarchy Levels (L1–L10)</h2>
+        <p><strong>Inverse abstraction scale:</strong> Lower L = deeper/foundational, Higher L = surface/accessible</p>
+        
+        <ul>
+          <li><strong>L1–L2:</strong> Foundational chaos (compiler hell, raw infrastructure pain points)</li>
+          <li><strong>L3–L4:</strong> Structural/functional layer (proven patterns, battle-tested primitives)</li>
+          <li><strong>L5–L6:</strong> Curated groupings (constellations, families)</li>
+          <li><strong>L7–L8:</strong> Accessible categories (mood bands, emotional zones)</li>
+          <li><strong>L9–L10:</strong> Surface/tutorial-grade (teachable, documented)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Seed Range Allocation (Pulse Element)</h2>
+        
+        <table class="registry-table">
+          <tr>
+            <th>Range</th>
+            <th>Territory</th>
+            <th>Level</th>
+          </tr>
+          <tr>
+            <td>100000–199999</td>
+            <td>Walking Music family</td>
+            <td>L1–L2</td>
+          </tr>
+          <tr>
+            <td>200000–299999</td>
+            <td>Artist Constellations</td>
+            <td>L5–L6</td>
+          </tr>
+          <tr>
+            <td>300000–399999</td>
+            <td>Mood Bands</td>
+            <td>L7–L8</td>
+          </tr>
+          <tr>
+            <td>400000–449999</td>
+            <td>Kitchen Rave family</td>
+            <td>L3–L4</td>
+          </tr>
+          <tr>
+            <td>450000–499999</td>
+            <td>Accidentally Making EDM memory</td>
+            <td>L3–L4</td>
+          </tr>
+          <tr>
+            <td>500000–549999</td>
+            <td>Dead-Eyed-Sweating family</td>
+            <td>L3–L4</td>
+          </tr>
+          <tr>
+            <td>600000–666666</td>
+            <td>Surface/tutorial-grade</td>
+            <td>L9–L10</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="logger" class="section">
+      <h1>📝 Session Logger</h1>
+      <div class="subtitle">Lizard-brain-friendly input → Auto-generated CPOD notation</div>
+
+      <div class="form-container">
+        <form id="sessionForm">
+          <div class="form-group">
+            <label>Session Name/Description</label>
+            <input type="text" id="sessionName" placeholder="e.g., Kitchen rave that turned into dead-eyed sweating" required>
+            <small style="color: #888;">This will be auto-converted to CPOD notation (vowels removed)</small>
+          </div>
+
+          <div class="form-group">
+            <label>Duration (minutes)</label>
+            <input type="number" id="duration" placeholder="67" required>
+          </div>
+
+          <div class="form-group">
+            <label>Artists/Tracks (comma-separated)</label>
+            <input type="text" id="artists" placeholder="Daphni, Koreless, Caribou">
+          </div>
+
+          <div class="form-group">
+            <label>Starting State</label>
+            <select id="startState">
+              <option value="">-- Select --</option>
+              <option value="productive_euphoria">Productive Euphoria</option>
+              <option value="drift">Drift</option>
+              <option value="walking_mode">Walking Mode</option>
+              <option value="focus">Focus</option>
+              <option value="liminal">Liminal</option>
+              <option value="other">Other (specify in notes)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Ending State</label>
+            <select id="endState">
+              <option value="">-- Select --</option>
+              <option value="dissociative_flow">Dissociative Flow</option>
+              <option value="deep_focus">Deep Focus</option>
+              <option value="exhausted">Exhausted</option>
+              <option value="energized">Energized</option>
+              <option value="contemplative">Contemplative</option>
+              <option value="other">Other (specify in notes)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Body Warnings (check all that apply)</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" class="warning-check" value="neck_tension"> Neck tension</label>
+              <label><input type="checkbox" class="warning-check" value="back_strain"> Back strain</label>
+              <label><input type="checkbox" class="warning-check" value="eye_fatigue"> Eye fatigue</label>
+              <label><input type="checkbox" class="warning-check" value="mental_fog"> Mental fog</label>
+              <label><input type="checkbox" class="warning-check" value="overstimulation"> Overstimulation</label>
+              <label><input type="checkbox" class="warning-check" value="none"> None</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Rating / Verdict</label>
+            <select id="verdict">
+              <option value="excellent">Excellent - Repeat exactly</option>
+              <option value="good">Good - Minor adjustments</option>
+              <option value="good_dangerous">Good but dangerous (needs time limit)</option>
+              <option value="mixed">Mixed results</option>
+              <option value="avoid">Avoid this combination</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Notes (optional)</label>
+            <textarea id="notes" placeholder="Additional observations, context, or insights..."></textarea>
+          </div>
+
+          <button type="submit" class="btn">Generate CPOD Entry</button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('sessionForm').reset(); document.getElementById('output').classList.remove('visible');">Clear</button>
+        </form>
+      </div>
+
+      <div id="output" class="output-block">
+        <h3>✅ Session Logged Successfully</h3>
+        <div id="outputContent"></div>
+      </div>
+    </div>
+
+    <div id="registry" class="section">
+      <h1>CPOD Registry</h1>
+      <div class="subtitle">Master index of all Pulse Element seeds</div>
+
+      <div class="card">
+        <p>This registry will populate as you log sessions. Each CPOD represents a reproducible creative state with deterministic seed coordinates.</p>
+      </div>
+
+      <table class="registry-table">
+        <thead>
+          <tr>
+            <th>CPOD</th>
+            <th>Level</th>
+            <th>Descriptor</th>
+            <th>Seed Range</th>
+            <th>Isomers</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody id="registryBody">
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l2-wlkngmsc_100000(1)</span></td>
+            <td>L2</td>
+            <td>Walking Music</td>
+            <td>100000–199999</td>
+            <td>1</td>
+            <td>External motion / orientation / transport</td>
+          </tr>
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l3-ktchnrv_410000(1)</span></td>
+            <td>L3</td>
+            <td>Kitchen Rave Entry</td>
+            <td>400000–449999</td>
+            <td>1</td>
+            <td>Domestic productivity + mid-tempo grooves</td>
+          </tr>
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l3-dddswtng_520000(1)</span></td>
+            <td>L3</td>
+            <td>Dead-Eyed-Sweating</td>
+            <td>500000–549999</td>
+            <td>1</td>
+            <td>Dissociative flow after 45min+ kitchen rave</td>
+          </tr>
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l3-ccndntlmkngdm_450000(1)</span></td>
+            <td>L3</td>
+            <td>Accidentally Making EDM</td>
+            <td>450000–499999</td>
+            <td>1</td>
+            <td>Constraint-driven emergence memory</td>
+          </tr>
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l5-mbntrchhcts_220000(1)</span></td>
+            <td>L5</td>
+            <td>Ambient Architects</td>
+            <td>200000–299999</td>
+            <td>1</td>
+            <td>Spatial, time-expanding soundscapes</td>
+          </tr>
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l5-mmrysclptrs_230000(1)</span></td>
+            <td>L5</td>
+            <td>Memory Sculptors</td>
+            <td>200000–299999</td>
+            <td>1</td>
+            <td>Artists working with decay/nostalgia</td>
+          </tr>
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l8-drft_310000(1)</span></td>
+            <td>L8</td>
+            <td>Drift</td>
+            <td>300000–399999</td>
+            <td>1</td>
+            <td>Weightless, time-dissolving meditation</td>
+          </tr>
+          <tr>
+            <td><span class="cpod-code">mb_cpd_l8-hllwwrmth_320000(1)</span></td>
+            <td>L8</td>
+            <td>Hollow Warmth</td>
+            <td>300000–399999</td>
+            <td>1</td>
+            <td>Melancholic beauty without sentimentality</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="archive" class="section">
+      <h1>Session Archive</h1>
+      <div class="subtitle">Genealogy browser for all logged sessions</div>
+
+      <div class="card">
+        <p>Sessions will appear here as you log them. Each entry shows CPOD notation, duration, evolution path, and warnings/verdicts.</p>
+        <p><strong>Status:</strong> Archive is empty. Use the <a onclick="show('logger')" style="color: #9ad892; cursor: pointer;">Session Logger</a> to create your first entry.</p>
+      </div>
+
+      <div id="sessionArchiveContent"></div>
+    </div>
+
+    <div id="pillars" class="section">
+      <h1>The Three Pillars</h1>
+      <div class="subtitle">Load-bearing foundations. The entire system collapses if any one is violated.</div>
+
+      <div class="pillar-card">
+        <div class="pillar-label">Pillar I</div>
+        <h2>Walking Music</h2>
+        <p><em>Continuity. Orientation. Identity. Transport.</em></p>
+        
+        <p>Music as literal and metaphorical movement through space and self. The through-line. The compass. Non-instrumentalized drift with purpose.</p>
+        
+        <p>This is music that:</p>
+        <ul>
+          <li>Provides continuity across fragmented days</li>
+          <li>Orients you emotionally and physically

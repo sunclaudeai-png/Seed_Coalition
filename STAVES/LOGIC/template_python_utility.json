@@ -1,0 +1,42 @@
+{
+  "template_name": "Python Code Utility",
+  "element": "Logic",
+  "version": "1.0",
+  "fields": [
+    {
+      "id": "function_count",
+      "type": "int",
+      "min": 1,
+      "max": 20,
+      "mapping": "linear",
+      "description": "Number of generated functions"
+    },
+    {
+      "id": "architecture_style",
+      "type": "enum",
+      "options": ["micro", "monolithic", "modular", "functional"],
+      "description": "Code organization pattern"
+    },
+    {
+      "id": "complexity_level",
+      "type": "int",
+      "min": 1,
+      "max": 10,
+      "mapping": "linear",
+      "description": "Algorithm complexity (1=simple, 10=advanced)"
+    },
+    {
+      "id": "randomizer_seed",
+      "type": "int",
+      "min": 0,
+      "max": 1000000,
+      "mapping": "linear",
+      "description": "RNG seed for determinism"
+    },
+    {
+      "id": "include_tests",
+      "type": "bool",
+      "description": "Generate unit test scaffolds"
+    }
+  ]
+}

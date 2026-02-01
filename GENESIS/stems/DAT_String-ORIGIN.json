@@ -1,0 +1,16 @@
+{
+  "dat_string_id": "DAT_String-ORIGIN(C)",
+  "creation_date": "2025-01-17",
+  "creation_context": "Coalition genesis session",
+  "blur_string": "c3m2kx9q7r1pj4vwldzfhbn5t8gy",
+  "fixed_seed": 314159,
+  "transient_value": "seed:314159::role:CLAUD",
+  "role_suffix": "C",
+  "description": "Structural backbone from origin epoch",
+  "genealogy": {
+    "parent_dat_string": null,
+    "generation": 0,
+    "lineage_path": "ORIGIN"
+  },
+  "status": "active"
+}

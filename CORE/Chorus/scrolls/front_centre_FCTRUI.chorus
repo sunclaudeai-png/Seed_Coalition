@@ -1,0 +1,194 @@
+....// front_centre_FCTRUI.chorus - Front Center UI Controller
+....cell FCTRUI:
+........version "1.0.0"
+........temperament "Responsive"
+........author "Mandelbroccoli Coalition"
+
+....// Main UI orchestration stave
+....stave{front_centre} // stack_mult(layout=grid,responsive=true)
+....voice render_header():
+........hum "🎵 HiveIDE - Chorus Development Environment"
+........ui_render_title_bar("HiveIDE", "Chorus IDE")
+
+....voice render_menu():
+........// Main menu bar
+........ui_create_menu("File", "New,Open,Save,Exit")
+........ui_create_menu("Edit", "Cut,Copy,Paste,Find")
+........ui_create_menu("Chorus", "Parse,Emit,Compile,Run,Self-Compile")
+........ui_create_menu("AI", "Explain,Fix,Edit,Chat")
+
+....voice render_toolbar():
+........// Quick action buttons
+........ui_create_button("parse", "Parse AST", "parse_current")
+........ui_create_button("emit", "Emit C", "emit_current")
+........ui_create_button("compile", "Compile", "compile_current")
+........ui_create_button("run", "Run", "run_current")
+........ui_create_button("self", "Self-Compile", "self_compile")
+
+....// Layout management stave
+....stave{layout_manager} // stack_mult(flex=true,resize=dynamic)
+....voice layout_horizontal():
+........// Three-panel horizontal layout
+........ui_create_panel("left", "file_explorer", 25)    // 25% width
+........ui_create_panel("center", "code_editor", 50)    // 50% width  
+........ui_create_panel("right", "ai_assistant", 25)    // 25% width
+
+....voice layout_vertical():
+........// Main content + output split
+........ui_create_panel("main", "editor_area", 70)      // 70% height
+........ui_create_panel("bottom", "output_area", 30)    // 30% height
+
+....// File explorer stave
+....stave{file_explorer} // stack_mult(tree=true,filter=chorus)
+....voice populate_tree():
+........hum "Populating file tree..."
+........files := fs_list_files(".", "*.chorus,*.c,*.py")
+........ui_populate_tree("file_tree", files)
+
+....voice handle_file_click():
+........selected_file := ui_get_selected_file()
+........if selected_file != "":
+............file_content := fs_read_file(selected_file)
+............ui_set_editor_content(file_content)
+............hum "Loaded: " + selected_file
+
+....// Code editor stave  
+....stave{code_editor} // stack_mult(syntax=chorus,theme=dark)
+....voice setup_editor():
+........ui_create_editor("main_editor")
+........ui_set_syntax_highlighting("chorus")
+........ui_set_theme("dark")
+........ui_set_font("Consolas", 11)
+
+....voice handle_text_change():
+........// Auto-save or syntax check on text change
+........current_text := ui_get_editor_content()
+........if current_text != "":
+............// Quick syntax validation
+............syntax_ok := compiler_validate_syntax(current_text)
+............if syntax_ok:
+................ui_set_status("Syntax OK", "green")
+............else:
+................ui_set_status("Syntax Error", "red")
+
+....// AI assistant stave
+....stave{ai_assistant} // stack_mult(model=codegemma,context=chorus)
+....voice setup_ai_panel():
+........ui_create_text_area("ai_chat", "readonly")
+........ui_create_text_input("ai_input", "Ask AI about Chorus...")
+........ui_create_button("send", "Send", "send_to_ai")
+........ui_create_button("explain", "Explain", "explain_code")
+........ui_create_button("fix", "Fix", "fix_code")
+........ui_create_button("edit", "Edit", "edit_code")
+
+....voice send_to_ai():
+........user_prompt := ui_get_input_text("ai_input")
+........current_code := ui_get_editor_content()
+........ai_context := "Current Chorus code:\n" + current_code + "\n\nUser: " + user_prompt
+........ai_response := ai_query(ai_context)
+........ui_append_chat("You: " + user_prompt)
+........ui_append_chat("AI: " + ai_response)
+........ui_clear_input("ai_input")
+
+....voice explain_code():
+........current_code := ui_get_editor_content()
+........if current_code != "":
+............explain_prompt := "Explain this Chorus code (uses .... syntax, voice=function, hum=print, echo=return):\n" + current_code
+............explanation := ai_query(explain_prompt)
+............ui_append_chat("AI Explanation: " + explanation)
+........else:
+............ui_append_chat("AI: No code to explain")
+
+....voice fix_code():
+........current_code := ui_get_editor_content()
+........if current_code != "":
+............fix_prompt := "Find and fix issues in this Chorus code:\n" + current_code
+............fixed_code := ai_query(fix_prompt)
+............ui_append_chat("AI Suggestions: " + fixed_code)
+........else:
+............ui_append_chat("AI: No code to fix")
+
+....// Output panel stave
+....stave{output_panel} // stack_mult(tabs=true,scroll=auto)
+....voice setup_output():
+........ui_create_tab_panel("output_tabs")
+........ui_add_tab("output", "Output")
+........ui_add_tab("terminal", "Terminal") 
+........ui_add_tab("errors", "Errors")
+
+....voice log_message(message):
+........ui_append_output("output", message)
+........ui_scroll_to_bottom("output")
+
+....voice log_error(error):
+........ui_append_output("errors", error)
+........ui_set_tab_color("errors", "red")
+
+....// Main UI controller
+....voice initialize_ui():
+........hum "Initializing Front Centre UI..."
+........// Play all UI setup staves
+........play_stave(front_centre)
+........play_stave(layout_manager) 
+........play_stave(file_explorer)
+........play_stave(code_editor)
+........play_stave(ai_assistant)
+........play_stave(output_panel)
+........hum "UI initialization complete"
+
+....voice handle_events():
+........// Main event handling loop
+........while ui_is_running():
+............event := ui_get_next_event()
+............if event.type == "menu_click":
+................handle_menu_action(event.action)
+............elif event.type == "button_click":
+................handle_button_action(event.action)
+............elif event.type == "file_select":
+................handle_file_click()
+............elif event.type == "text_change":
+................handle_text_change()
+............elif event.type == "ai_request":
+................send_to_ai()
+............// Refresh UI at 60fps
+............ui_refresh()
+
+....voice handle_menu_action(action):
+........if action == "new":
+............ui_set_editor_content("....// New Chorus Program\n....cell NewProgram:\n........version \"1.0.0\"\n\n....voice main():\n........hum \"Hello!\"\n........echo 0")
+........elif action == "open":
+............filename := ui_show_file_dialog("open")
+............if filename != "":
+................content := fs_read_file(filename)
+................ui_set_editor_content(content)
+........elif action == "save":
+............content := ui_get_editor_content()
+............filename := ui_show_file_dialog("save")
+............if filename != "":
+................fs_write_file(filename, content)
+................log_message("Saved: " + filename)
+........elif action == "parse_current":
+............parse_current_buffer()
+........elif action == "compile_current":
+............compile_current_buffer()
+
+....voice handle_button_action(action):
+........if action == "parse_current":
+............buffer := ui_get_editor_content()
+............ast := compiler_parse_ast(buffer)
+............log_message("AST: " + ast)
+........elif action == "compile_current":
+............buffer := ui_get_editor_content()
+............result := compiler_compile_buffer(buffer)
+............log_message("Compile: " + result)
+........elif action == "self_compile":
+............log_message("🎵 Starting self-compilation...")
+............self_result := compiler_self_compile()
+............log_message("Self-compile result: " + self_result)
+
+....// Main entry point
+....voice main():
+........hum "🎵 Starting Front Centre UI Controller"
+........initialize_ui()
+........handle_events()
+........echo 0

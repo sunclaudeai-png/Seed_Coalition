@@ -1,0 +1,100 @@
+....// lexer.scroll - Tokenizes Chorus source code
+....// Lexical analysis for the Hive compiler
+
+....cell Lexer:
+........version "0.1.0"
+........temperament "Analytical"
+........dependencies ["core.scroll"]
+
+....voice tokenize(source string) []Token:
+........hum "Tokenizing Chorus source..."
+........
+........// Extract lines that start with ....
+........lines := extract_chorus_lines(source)
+........tokens := []Token{}
+........
+........for line in lines:
+............line_tokens := tokenize_line(line)
+............tokens = append(tokens, line_tokens...)
+........
+........echo tokens
+
+....voice extract_chorus_lines(source string) []string:
+........// Extract only lines that start with ....
+........lines := split(source, "\n")
+........chorus_lines := []string{}
+........
+........for line in lines:
+............if starts_with(line, "...."):
+................// Remove the .... prefix and preserve indentation
+................clean_line := substring(line, 4)
+................chorus_lines = append(chorus_lines, clean_line)
+........
+........echo chorus_lines
+
+....voice tokenize_line(line string) []Token:
+........// Tokenize a single line of Chorus code
+........tokens := []Token{}
+........
+........// Simple tokenization - will be expanded
+........if contains(line, "stave"):
+............tokens = append(tokens, Token{type: "STAVE", value: "stave"})
+............// Extract stave name and optional meta instructions (comment)
+............name := extract_stave_name(line)
+............tokens = append(tokens, Token{type: "IDENT", value: name})
+............meta := extract_meta_from_comment(line)
+............if meta != "":
+................tokens = append(tokens, Token{type: "META", value: meta})
+........elif contains(line, "voice "):
+............tokens = append(tokens, Token{type: "VOICE", value: "voice"})
+............// Extract function name
+............name := extract_voice_name(line)
+............tokens = append(tokens, Token{type: "IDENT", value: name})
+........elif contains(line, "hum "):
+............tokens = append(tokens, Token{type: "HUM", value: "hum"})
+............// Extract string literal
+............str_val := extract_string_literal(line)
+............tokens = append(tokens, Token{type: "STRING", value: str_val})
+........elif contains(line, "echo "):
+............tokens = append(tokens, Token{type: "ECHO", value: "echo"})
+........elif contains(line, "weave "):
+............tokens = append(tokens, Token{type: "WEAVE", value: "weave"})
+........elif contains(line, "import "):
+............tokens = append(tokens, Token{type: "IMPORT", value: "import"})
+........
+........echo tokens
+
+....voice extract_voice_name(line string) string:
+........// Extract function name from voice declaration
+........// Simplified implementation
+........echo "main"
+
+....voice extract_string_literal(line string) string:
+........// Extract string literal from line
+........// Simplified implementation
+........echo "Hello from Chorus!"
+
+
+....voice extract_stave_name(line string) string:
+........// Extract stave name from a stave declaration like: stave{name}
+........// Simplified: find the first word after 'stave' or parse braced name
+........// Example: "stave{chorus} // meta"
+........// Very small parser for now
+........if contains(line, "{") and contains(line, "}"):
+............start := find(line, "{") + 1
+............end := find(line, "}")
+............name := substring(line, start, end)
+............echo name
+........else:
+............// fallback
+............echo "default"
+
+
+....voice extract_meta_from_comment(line string) string:
+........// Extract anything after // as meta instructions
+........if contains(line, "//"):
+............parts := split(line, "//")
+............// return trimmed comment
+............echo trim(parts[1])
+........else:
+............echo ""

@@ -1,0 +1,60 @@
+....
+  Performance Analyzer Module
+  Chorus Scroll - SEED Runtime Module
+  Detects performance issues and unsafe patterns
+....
+
+cell performance_analyzer_module
+  voice flag_performance_issues(semantic_model, source_string)
+    "Detect performance and safety flags"
+    hum
+      "Critical unsafe patterns"
+      strcpy_usage = regex_count(source_string, "strcpy\s*\(")
+      gets_usage = regex_count(source_string, "gets\s*\(")
+      unguarded_loops = regex_count(source_string, "while\s*\(\s*1\s*\)|for\s*\(\s*;\s*;\s*\)")
+      
+      "Memory management red flags"
+      malloc_without_check = regex_count(source_string, "malloc.*\n(?!.*if.*NULL)")
+      pointer_arithmetic = regex_count(source_string, "\\*.*[\+\-]")
+      
+      "Performance patterns"
+      nested_loops = regex_count(source_string, "for.*{\s*for")
+      recursion_depth = regex_count(source_string, "(?:depth|max_depth|recursion_limit)")
+      
+      "Code quality indicators"
+      commented_code = regex_count(source_string, "^\\s*//.*(?:\w+.*=|{|})")
+      
+      "Complexity analysis"
+      branches = semantic_model["complexity_estimate"]
+      is_high_complexity = branches > 10
+      is_recursive = semantic_model["patterns"]["recursive"]
+      
+      "Build flags list"
+      flags = []
+      if strcpy_usage > 0: flags.append("CRITICAL: strcpy detected - buffer overflow risk")
+      if gets_usage > 0: flags.append("CRITICAL: gets() detected - unsafe input")
+      if unguarded_loops > 0: flags.append("WARNING: Infinite loop pattern detected")
+      if malloc_without_check > 0: flags.append("WARNING: Unchecked malloc allocation")
+      if pointer_arithmetic > 0: flags.append("WARNING: Direct pointer arithmetic")
+      if nested_loops > 2: flags.append("WARNING: Deep loop nesting (O(n²+) complexity)")
+      if is_high_complexity: flags.append("WARNING: High cyclomatic complexity")
+      if is_recursive and branches > 5: flags.append("WARNING: Complex recursion with high branching")
+    
+    echo {
+      "performance_flags": {
+        "critical_count": strcpy_usage + gets_usage,
+        "warning_count": length(flags),
+        "flags": flags,
+        "metrics": {
+          "strcpy_instances": strcpy_usage,
+          "unsafe_loops": unguarded_loops,
+          "malloc_unchecked": malloc_without_check,
+          "pointer_arithmetic_lines": pointer_arithmetic,
+          "nested_loop_depth": nested_loops,
+          "cyclomatic_complexity": branches
+        }
+      }
+    }
+  end
+
+end

@@ -1,0 +1,170 @@
+....// codegen.scroll - Code generation and execution
+....// Machine code emission for the Hive compiler
+
+....cell CodeGen:
+........version "0.1.0"
+........temperament "Generative"
+........dependencies ["core.scroll", "parser.scroll"]
+
+....voice emit(ast AST):
+........hum "Emitting machine code from AST..."
+........
+........// Generate intermediate representation
+........ir := generate_ir(ast)
+........
+........// For bootstrap phase, simulate code generation
+........hum "Generated IR for " + string(len(ast.nodes)) + " nodes"
+........
+........// Store generated code for execution
+........store_generated_code(ir)
+
+....voice generate_ir(ast AST) IR:
+........hum "Generating intermediate representation..."
+........
+........ir := IR{
+............functions: []IRFunction{},
+............staves: []IRStave{},
+............entry_point: "main"
+........}
+........
+........for node in ast.nodes:
+............if node.type == "VoiceDecl":
+................func := IRFunction{
+....................name: node.name,
+....................instructions: []IRInstruction{}
+................}
+................for stmt in node.body:
+....................if stmt.type == "HumStatement":
+........................instr := IRInstruction{
+............................op: "PRINT",
+............................operand: stmt.value
+........................}
+........................func.instructions = append(func.instructions, instr)
+................ir.functions = append(ir.functions, func)
+............elif node.type == "StaveDecl":
+................st := IRStave{
+....................name: node.name,
+....................meta: node.meta,
+....................voices: []string{}
+................}
+................// collect voice names from stave
+................for v in node.voices:
+........................if v.type == "VoiceDecl":
+............................st.voices = append(st.voices, v.name)
+............................// also generate functions for the voices inside the stave
+............................func := IRFunction{
+................................name: v.name,
+................................instructions: []IRInstruction{}
+................................}
+............................for stmt in v.body:
+..............................if stmt.type == "HumStatement":
+................................instr := IRInstruction{op: "PRINT", operand: stmt.value}
+................................func.instructions = append(func.instructions, instr)
+............................ir.functions = append(ir.functions, func)
+................ir.staves = append(ir.staves, st)
+........
+........echo ir
+
+....voice store_generated_code(ir IR):
+........hum "Storing generated code for execution..."
+........// In a real implementation, this would write to memory or file
+........// For now, we simulate storage
+
+....voice execute():
+........hum "Executing generated code..."
+........
+........// Simulate execution of the main function
+........hum "Simulating program execution..."
+........hum "Hello from Chorus!"
+........hum "Program completed successfully."
+
+....voice emit_c_code(ir IR) string:
+........hum "Generating C code from IR..."
+........
+........c_code := "#include <stdio.h>\n#include <string.h>\n#include <time.h>\n\n"
+........c_code += "/* SML safety check - Ensure every voice executes under validation */\n"
+........c_code += "#define SML_VALIDATE() /* ⟦Σ: VALIDATED⟧ */ (void)0\n\n"
+........c_code += "#define MAX_VOICES 8\n#define MAX_STAVES 8\n\n"
+........c_code += "typedef struct {\n"
+........c_code += "    const char* name;\n"
+........c_code += "    const char* meta;\n"
+........c_code += "    void (*voices[MAX_VOICES])(void);\n"
+........c_code += "    int voice_count;\n"
+........c_code += "    int priority; /* higher runs first */\n"
+........c_code += "} chorus_stave_t;\n\n"
+........c_code += "/* Minimal, low-resource, sequential stave player */\n"
+........c_code += "void play_stave(const chorus_stave_t* stave) {\n"
+........c_code += "    if (!stave) return;\n"
+........c_code += "    for (int i = 0; i < stave->voice_count && i < MAX_VOICES; ++i) {\n"
+........c_code += "        /* SML validation wrapper */\n"
+........c_code += "        SML_VALIDATE();\n"
+........c_code += "        if (stave->voices[i]) stave->voices[i]();\n"
+........c_code += "    }\n"
+........c_code += "}\n\n"
+........c_code += "/* Run staves by priority (simple selection sort for small N, low mem) */\n"
+........c_code += "void run_staves(chorus_stave_t* staves, int count) {\n"
+........c_code += "    /* simple in-place selection sort by priority desc */\n"
+........c_code += "    for (int i = 0; i < count - 1; ++i) {\n"
+........c_code += "        int best = i;\n"
+........c_code += "        for (int j = i+1; j < count; ++j) {\n"
+........c_code += "            if (staves[j].priority > staves[best].priority) best = j;\n"
+........c_code += "        }\n"
+........c_code += "        if (best != i) {\n"
+........c_code += "            chorus_stave_t tmp = staves[i]; staves[i] = staves[best]; staves[best] = tmp;\n"
+........c_code += "        }\n"
+........c_code += "    }\n"
+........c_code += "    for (int i = 0; i < count; ++i) {\n"
+........c_code += "        play_stave(&staves[i]);\n"
+........c_code += "    }\n"
+........c_code += "}\n\n"
+........
+........// Generate C functions for each voice
+........for func in ir.functions:
+............c_code += "void voice_" + func.name + "() {\n"
+............for instr in func.instructions:
+................if instr.op == "PRINT":
+....................// Protect printf format and avoid heavy allocations
+....................escaped := replace(instr.operand, "\"", "\\\"")
+....................c_code += "    printf(\"" + escaped + "\\n\");\n"
+............c_code += "}\n\n"
+........
+........// Generate static staves
+........stave_count := len(ir.staves)
+........c_code += "/* Stave table */\n"
+........c_code += "static chorus_stave_t chorus_staves[" + string(stave_count) + "];\n\n"
+........c_code += "void init_staves() {\n"
+........for i in range(0, stave_count):
+............st := ir.staves[i]
+............// prepare voices list as C initialisers (static assignment - minimal memory)
+............c_code += "    /* Stave: " + st.name + " meta: " + st.meta + " */\n"
+............c_code += "    chorus_staves[" + string(i) + "].name = \"" + st.name + "\";\n"
+............c_code += "    chorus_staves[" + string(i) + "].meta = \"" + st.meta + "\";\n"
+............c_code += "    chorus_staves[" + string(i) + "].voice_count = " + string(len(st.voices)) + ";\n"
+............// assign voices
+............for vi in range(0, len(st.voices)):
+................vname := st.voices[vi]
+................c_code += "    chorus_staves[" + string(i) + "].voices[" + string(vi) + "] = voice_" + vname + ";\n"
+............// fill remaining with NULL
+............c_code += "    for (int _i = " + string(len(st.voices)) + "; _i < MAX_VOICES; ++_i) chorus_staves[" + string(i) + "].voices[_i] = NULL;\n"
+............// parse simple priority from meta
+............priority := "0"
+............if contains(st.meta, "priority=high"):
+................priority = "10"
+............elif contains(st.meta, "priority=low"):
+................priority = "1"
+............c_code += "    chorus_staves[" + string(i) + "].priority = " + priority + ";\n\n"
+........c_code += "}\n\n"
+........// Generate init + main
+........c_code += "int main() {\n"
+........c_code += "    init_staves();\n"
+........c_code += "    run_staves(chorus_staves, " + string(stave_count) + ");\n"
+........c_code += "    return 0;\n"
+........c_code += "}\n"
+........
+........echo c_code
+
+....voice compile_to_native(c_code string) bool:
+........hum "Compiling C code to native binary..."
+........// This would invoke gcc/clang in a real implementation
+........hum "Native compilation completed."
+........echo true

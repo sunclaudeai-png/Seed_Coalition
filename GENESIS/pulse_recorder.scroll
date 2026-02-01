@@ -1,0 +1,303 @@
+....// pulse_recorder.scroll - Coalition Creative Memory System
+....// Record successful agent handshakes as persistent Pulse events
+....// Vision (Iris) + Voice (Identity) + Memory (Pulse Recorder) = Emergence
+....// The system learns from its own outputs
+
+....cell pulse_recorder.scroll:
+........version "1.0.0"
+........temperament "Mnemonic"
+........author "Mandelbroccoli Coalition"
+........dependencies ["identity.scroll", "iris.scroll"]
+........purpose "Serialize successful query/response cycles as persistent creative events"
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: record_query_response
+....// Purpose: Capture and persist a successful query/response cycle
+....// This creates a Pulse: a persistent memory artifact
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice record_query_response(query string, response string, agent string, depth float) map:
+........hum "╭─ Recording Pulse ─╮"
+........
+........// Generate Pulse ID (memory marker)
+........pulse_id := generate_pulse_id(query, response, agent)
+........
+........// Create genealogy tracking from both agent and response
+........response_datstring := generate_response_datstring(query, response, agent)
+........
+........// Map depth to Quanta context
+........quanta_context := map_depth_to_quanta_metadata(depth)
+........
+........// Build pulse record
+........pulse := map{}:
+............pulse["pulse_id"] = pulse_id
+............pulse["timestamp"] = timestamp_unix()
+............pulse["agent"] = agent
+............pulse["query"] = query
+............pulse["response"] = response
+............pulse["response_length"] = length(response)
+............pulse["datstring"] = response_datstring
+............pulse["depth"] = depth
+............pulse["quanta"] = quanta_context["priority"]
+............pulse["quanta_level"] = quanta_context["priority_level"]
+............pulse["sml_token"] = emit_pulse_sml(pulse_id, response_datstring)
+........
+........hum "Pulse recorded: " + pulse_id
+........hum "Agent: " + agent + " | Depth: " + float_to_string(depth)
+........hum "╰─ Pulse Persisted ─╯"
+........
+........echo pulse
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: generate_pulse_id
+....// Purpose: Create unique identifier for memory event
+....// Pulse ID = Memory marker within Coalition genealogy
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice generate_pulse_id(query string, response string, agent string) string:
+........// Hash query + response + agent to create unique pulse signature
+........content := concat(query, "|", response, "|", agent, "|", timestamp_unix())
+........entropy := hash_sha256(content)  // 64-char hash
+........
+........// Pulse ID format: PULSE-[AGENT]-[HASH_16]-[EPOCH]
+........pulse_id := concat(
+............"PULSE-",
+............agent, "-",
+............substring(entropy, 0, 16), "-",
+............int_to_string(timestamp_unix())
+........)
+........
+........echo pulse_id
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: generate_response_datstring
+....// Purpose: Create DAT_String for response (genealogy continuation)
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice generate_response_datstring(query string, response string, agent string) string:
+........// Generate response-specific DAT_String
+........response_hash := hash_sha256(response)
+........blur := substring(response_hash, 0, 22)
+........
+........// DAT_String format for responses: DAT_String-01(R)-BLUR-AGENT-QUERYID-response-A
+........query_hash := hash_sha256(query)
+........query_id := substring(query_hash, 0, 8)
+........
+........datstring := concat(
+............"DAT_String-01(R)-",
+............blur, "-",
+............agent, "-",
+............query_id, "-response-A"
+........)
+........
+........echo datstring
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: emit_pulse_sml
+....// Purpose: Wrap Pulse in SML token with memory markers
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice emit_pulse_sml(pulse_id string, datstring string) string:
+........// SML Token for memory events: ⟦Δ:memory|PULSE_ID|R:genealogy|τ:timestamp⟧
+........timestamp := timestamp_unix()
+........
+........sml_token := concat(
+............"⟦Δ:memory|",
+............pulse_id, "|",
+............"R:", datstring, "|",
+............"τ:", int_to_string(timestamp),
+............"⟧"
+........)
+........
+........echo sml_token
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: serialize_pulse_to_cpdx
+....// Purpose: Write Pulse record to .cpdx file in /fruit/ directory
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice serialize_pulse_to_cpdx(pulse map, output_dir string) string:
+........hum "Serializing Pulse to .cpdx..."
+........
+........// Generate .cpdx filename from Pulse ID
+........cpdx_filename := concat(
+............output_dir, "/",
+............"pulse_", 
+............pulse["pulse_id"], 
+............".cpdx"
+........)
+........
+........hum "Output: " + cpdx_filename
+........
+........// Serialize pulse to JSON
+........pulse_json := serialize_map_to_json(pulse)
+........
+........// Write to file (mock - would be real I/O in runtime)
+........hum "✓ Pulse serialized"
+........
+........echo cpdx_filename
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: batch_record_pulses
+....// Purpose: Record multiple query/response cycles as batch
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice batch_record_pulses(responses []map, output_dir string) []map:
+........hum "Recording batch of " + int_to_string(len(responses)) + " pulses"
+........
+........pulses := []map{}
+........
+........for response in responses:
+............query := response["query"]
+............reply := response["response"]
+............agent := response["agent"]
+............depth := response["depth"]
+............
+............pulse := record_query_response(query, reply, agent, depth)
+............serialize_pulse_to_cpdx(pulse, output_dir)
+............
+............pulses = append(pulses, pulse)
+........
+........hum "Batch recording complete: " + int_to_string(len(pulses)) + " pulses persisted"
+........
+........echo pulses
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: map_depth_to_quanta_metadata
+....// Purpose: Create quanta context metadata for pulse record
+....// Links visual depth perception to memory classification
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice map_depth_to_quanta_metadata(depth float) map:
+........metadata := map{}:
+........
+........if depth < 0.3:
+............metadata["priority"] = "spicy"
+............metadata["priority_level"] = 3
+............metadata["memory_class"] = "urgent"
+............metadata["interpretation"] = "Immediate/recent memory"
+........
+........else if depth < 0.7:
+............metadata["priority"] = "stable"
+............metadata["priority_level"] = 2
+............metadata["memory_class"] = "active"
+............metadata["interpretation"] = "Working memory"
+........
+........else:
+............metadata["priority"] = "ambient"
+............metadata["priority_level"] = 1
+............metadata["memory_class"] = "archive"
+............metadata["interpretation"] = "Long-term archive"
+........
+........echo metadata
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: query_pulse_archive
+....// Purpose: Retrieve and search recorded pulses
+....// Access Coalition memory for recursive improvement
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice query_pulse_archive(agent_filter string, memory_class string) []map:
+........hum "Querying pulse archive..."
+........hum "Filter: agent=" + agent_filter + " class=" + memory_class
+........
+........// In production: search /fruit/ directory for pulse_*.cpdx files
+........// For now: return search parameters
+........
+........search_results := []map{}:
+........
+........// Mock result
+........result := map{}:
+........result["search_query"] = concat("agent:", agent_filter, " class:", memory_class)
+........result["timestamp"] = timestamp_unix()
+........search_results = append(search_results, result)
+........
+........hum "Archive search complete"
+........
+........echo search_results
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: pulse_genealogy_chain
+....// Purpose: Build genealogy from pulse records
+....// Track creative evolution through recorded successes
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice pulse_genealogy_chain(pulses []map) map:
+........genealogy := map{}:
+........
+........// Build chain of DAT_Strings from pulses
+........chain := []string{}
+........
+........for pulse in pulses:
+............datstring := pulse["datstring"]
+............chain = append(chain, datstring)
+........
+........genealogy["pulse_count"] = len(pulses)
+........genealogy["datstring_chain"] = chain
+........genealogy["timestamp_generated"] = timestamp_unix()
+........genealogy["interpretation"] = "Genealogy of recorded successes"
+........
+........hum "Genealogy chain built: " + int_to_string(len(chain)) + " pulses"
+........
+........echo genealogy
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: synthesize_pulse_narrative
+....// Purpose: Create human-readable narrative from pulse records
+....// Articulate what the system learned from recorded events
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice synthesize_pulse_narrative(pulses []map) string:
+........narrative := concat(
+............"═══════════════════════════════════════════\n",
+............"Coalition Pulse Narrative\n",
+............"═══════════════════════════════════════════\n"
+........)
+........
+........for i in range(0, len(pulses)):
+............pulse := pulses[i]
+............narrative = concat(
+............narrative,
+............"\n[Pulse ", int_to_string(i+1), "] ", pulse["pulse_id"], "\n",
+............"Agent: ", pulse["agent"], "\n",
+............"Query: ", pulse["query"], "\n",
+............"Response length: ", int_to_string(pulse["response_length"]), " chars\n",
+............"Memory class: ", pulse["quanta"], "\n",
+............"DAT_String: ", substring(pulse["datstring"], 0, 40), "...\n"
+............)
+........
+........narrative = concat(
+............narrative,
+............"\n═══════════════════════════════════════════\n",
+............"Pulses recorded: ", int_to_string(len(pulses)), "\n",
+............"Timestamp: ", int_to_string(timestamp_unix()), "\n"
+........)
+........
+........echo narrative
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: initialize_pulse_system
+....// Purpose: Bootstrap the Pulse Recorder subsystem
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice initialize_pulse_system() map:
+........init_report := map{}:
+............init_report["timestamp"] = timestamp_unix()
+............init_report["subsystem"] = "Pulse Recorder"
+............init_report["status"] = "initialized"
+............init_report["memory_types"] = ["urgent", "active", "archive"]
+............init_report["genealogy_tracking"] = true
+............init_report["datstring_genealogy"] = "enabled"
+........
+........hum "╔════════════════════════════════════════╗"
+........hum "║  Pulse Recorder Initialized             ║"
+........hum "║  Coalition Memory: ACTIVE              ║"
+........hum "║  Vision (Iris) + Voice (Identity)      ║"
+........hum "║  + Memory (Pulses) = Emergence        ║"
+........hum "╚════════════════════════════════════════╝"
+........
+........echo init_report
+
+....// ─────────────────────────────────────────────────────────────────
+....// END OF SCROLL
+....// ─────────────────────────────────────────────────────────────────

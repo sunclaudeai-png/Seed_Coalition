@@ -1,0 +1,48 @@
+....// complex.chorus - More advanced Chorus example
+....// Demonstrates functions, conditionals, and expressions
+
+....cell ComplexExample:
+........version "1.0"
+........temperament "Demonstrative"
+........author "Chorus Team"
+
+....voice main():
+........hum "Complex Chorus Example"
+........
+........// Test basic arithmetic
+........result := calculate(10, 5)
+........hum "10 + 5 = " + result
+........
+........// Test conditionals
+........check_number(result)
+........check_number(-3)
+........
+........// Test weaving (concurrency)
+........weave task_one, task_two
+........
+........echo 0
+
+....voice calculate(a int, b int):
+........sum := a + b
+........echo sum
+
+....voice check_number(num int):
+........if num > 0:
+............hum "Number " + num + " is positive"
+........else:
+............if num < 0:
+................hum "Number " + num + " is negative"
+............else:
+................hum "Number is zero"
+
+....voice task_one():
+........hum "Task one executing..."
+........counter := 0
+........recur counter < 3:
+............hum "Task one iteration: " + counter
+............counter := counter + 1
+
+....voice task_two():
+........hum "Task two executing..."
+........items := ["apple", "banana", "cherry"]
+........hum "Processing items: " + items

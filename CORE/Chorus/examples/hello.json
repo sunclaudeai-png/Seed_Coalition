@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0",
+  "language": "chorus",
+  "voices": [
+    {
+      "name": "main",
+      "body": [
+        "hum \"Hello from Chorus!\"",
+        "hum \"The Hive is alive and humming...\"",
+        "echo 0"
+      ]
+    },
+    {
+      "name": "greet",
+      "body": [
+        "hum \"Greetings, \" + name + \"!\"",
+        "hum \"Welcome to the Chorus language.\""
+      ]
+    }
+  ]
+}

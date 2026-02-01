@@ -1,0 +1,113 @@
+....
+  Report Generator Module
+  Chorus Scroll - SEED Runtime Module
+  Generates comprehensive markdown audit reports
+....
+
+cell report_generator_module
+  voice generate_audit_report(filepath, semantic, genealogy, flags, optimizations)
+    "Generate comprehensive markdown audit report"
+    hum
+      "Build report header"
+      timestamp = system_timestamp()
+      filename = filepath_basename(filepath)
+      
+      "Calculate risk score"
+      critical_flags = length([f for f in flags["flags"] if contains(f, "CRITICAL")])
+      warning_flags = length([f for f in flags["flags"] if contains(f, "WARNING")])
+      risk_score = (critical_flags * 50) + (warning_flags * 10)
+      risk_score = min(100, risk_score)
+      
+      "Determine risk level"
+      risk_level = "LOW"
+      if risk_score >= 70: risk_level = "CRITICAL"
+      elif risk_score >= 50: risk_level = "HIGH"
+      elif risk_score >= 20: risk_level = "MEDIUM"
+      
+      "Build markdown report"
+      report = format("""
+# Chorus Code Audit Report
+**File:** {filename}
+**Path:** {filepath}
+**Generated:** {timestamp}
+**Auditor:** SEED Chorus Code Auditor v1.0
+
+## Executive Summary
+- **Risk Level:** {risk_level}
+- **Risk Score:** {risk_score}/100
+- **Critical Issues:** {critical_flags}
+- **Warnings:** {warning_flags}
+- **Genealogy Score:** {genealogy_score}/100
+
+## Code Metrics
+- **Lines of Code:** {loc}
+- **Size:** {size_bytes} bytes
+- **Functions:** {func_count}
+- **Cyclomatic Complexity:** {complexity:.1f}
+- **Types Defined:** {type_count}
+
+## Detected Patterns
+- Recursive: {recursive}
+- Sorting Algorithm: {sorting}
+- Tree Structure: {tree}
+- Graph Structure: {graph}
+
+## Performance & Safety Flags
+""")
+      
+      "Add flags to report"
+      report = report + "\n### Critical Issues\n"
+      for flag in flags["flags"]:
+        if contains(flag, "CRITICAL"):
+          report = report + format("- ⚠️ {}\n", flag)
+      
+      report = report + "\n### Warnings\n"
+      for flag in flags["flags"]:
+        if contains(flag, "WARNING"):
+          report = report + format("- ⚠️ {}\n", flag)
+      
+      "Add genealogy analysis"
+      report = report + "\n## Code Genealogy\n"
+      report = report + format("- Evolution Score: {}\n", genealogy["genealogy_score"])
+      report = report + format("- Inferred Intent: {}\n", genealogy["intent_inferred"])
+      report = report + format("- Modern Patterns: {}\n", genealogy["modern_patterns_detected"])
+      report = report + format("- Legacy Patterns: {}\n", genealogy["legacy_patterns_detected"])
+      
+      "Add optimization recommendations"
+      report = report + "\n## Recommended Optimizations\n"
+      report = report + format("Recommend {} variant(s) from {} generated options:\n", 
+                               optimizations["recommended_count"],
+                               length(optimizations["variants"]))
+      
+      for variant in optimizations["variants"]:
+        report = report + format("\n### {}\n", variant["name"])
+        report = report + format("**Focus:** {}\n\n", variant["focus"])
+        report = report + "**Suggested Changes:**\n"
+        for change in variant["changes"]:
+          report = report + format("- {}\n", change)
+        report = report + format("\n**Complexity Impact:** {}\n", variant["complexity_impact"])
+        report = report + format("**Performance Impact:** {}\n", variant["performance_impact"])
+        report = report + format("**Implementation Time:** {}\n", variant["time_estimate_hours"])
+      
+      "Add implementation roadmap"
+      report = report + "\n## Implementation Roadmap\n"
+      report = report + "```\nPhase 1: Safety-First Review (2 hours)\n"
+      report = report + "  ↓\nPhase 2: Algorithm Optimization (8 hours)\n"
+      report = report + "  ↓\nPhase 3: Parallelization & Advanced Optimization (12 hours)\n```\n"
+      
+      "Add genealogy DAT_String"
+      dat_string = format("DAT_String-report-{}-audit-{}", timestamp, risk_score)
+      report = report + format("\n---\n**Provenance:** {}\n", dat_string)
+    
+    echo {
+      "report": report,
+      "filename": filename,
+      "filepath": filepath,
+      "risk_level": risk_level,
+      "risk_score": risk_score,
+      "dat_string": dat_string,
+      "timestamp": timestamp
+    }
+  end
+
+end

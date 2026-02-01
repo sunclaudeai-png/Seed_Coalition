@@ -1,0 +1,95 @@
+{
+  "type": "Program",
+  "nodes": [
+    {
+      "type": "StaveDecl",
+      "name": "chorus_main",
+      "meta": "priority=high, sequential=true",
+      "voices": [
+        {
+          "type": "VoiceDecl",
+          "line": 3,
+          "col": 6,
+          "name": "main",
+          "params": [],
+          "body": [
+            {
+              "type": "HumStmt",
+              "line": 4,
+              "expr": {
+                "type": "Literal",
+                "line": 4,
+                "col": 4,
+                "value": "Main voice in top-level (also valid outside stave)"
+              }
+            }
+          ]
+        },
+        {
+          "type": "VoiceDecl",
+          "line": 6,
+          "col": 6,
+          "name": "helper",
+          "params": [],
+          "body": [
+            {
+              "type": "HumStmt",
+              "line": 7,
+              "expr": {
+                "type": "Literal",
+                "line": 7,
+                "col": 4,
+                "value": "Helper voice in top-level"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "StaveDecl",
+      "name": "background",
+      "meta": "priority=low, sequential=true",
+      "voices": [
+        {
+          "type": "VoiceDecl",
+          "line": 12,
+          "col": 6,
+          "name": "bg_tick",
+          "params": [],
+          "body": [
+            {
+              "type": "HumStmt",
+              "line": 13,
+              "expr": {
+                "type": "Literal",
+                "line": 13,
+                "col": 4,
+                "value": "Background tick"
+              }
+            }
+          ]
+        },
+        {
+          "type": "VoiceDecl",
+          "line": 15,
+          "col": 6,
+          "name": "bg_tock",
+          "params": [],
+          "body": [
+            {
+              "type": "HumStmt",
+              "line": 16,
+              "expr": {
+                "type": "Literal",
+                "line": 16,
+                "col": 4,
+                "value": "Background tock"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

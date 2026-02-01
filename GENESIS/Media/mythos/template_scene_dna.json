@@ -1,0 +1,38 @@
+{
+  "template_name": "Narrative Scene DNA",
+  "element": "Mythos",
+  "version": "1.0",
+  "fields": [
+    {
+      "id": "motif",
+      "type": "enum",
+      "options": ["genesis", "quest", "descent", "ascent", "revelation", "collapse", "transformation"],
+      "description": "Narrative archetype"
+    },
+    {
+      "id": "tone",
+      "type": "enum",
+      "options": ["heroic", "melancholic", "ecstatic", "ominous", "absurdist", "reverent"],
+      "description": "Emotional atmosphere"
+    },
+    {
+      "id": "symbolic_density",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "mapping": "linear",
+      "description": "Metaphor/symbol concentration"
+    },
+    {
+      "id": "protagonist_state",
+      "type": "enum",
+      "options": ["awakening", "struggling", "triumphant", "transcendent", "broken", "reborn"],
+      "description": "Character emotional arc"
+    },
+    {
+      "id": "narrative_vector",
+      "type": "string",
+      "description": "Story direction/tension arc as text"
+    }
+  ]
+}

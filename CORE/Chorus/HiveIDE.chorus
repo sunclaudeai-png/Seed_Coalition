@@ -1,0 +1,39 @@
+....// HiveIDE.chorus - Chorus IDE (minimal translation from Tiny_IDE.py)
+....cell HiveIDE:
+........version "1.0.0"
+........temperament "Creative"
+........author "Mandelbroccoli Coalition"
+
+....voice main():
+........hum "🎵 HiveIDE - Chorus Development Environment"
+........hum "Initializing IDE components..."
+........weave setup_editor, setup_compiler, setup_ui
+........hum "IDE ready for Chorus development"
+........echo 0
+
+....voice setup_editor():
+........hum "Setting up code editor..."
+........// Placeholder for editor initialization
+
+....voice setup_compiler():
+........hum "Initializing Chorus compiler integration..."
+........// Test compiler API
+........test_source := "....hum \"Hello from buffer!\""
+........result := compiler_compile_buffer(test_source)
+........hum "Compiler test: " + result
+
+....voice setup_ui():
+........hum "Creating user interface..."
+........// Placeholder for UI setup
+
+....voice compile_current_buffer():
+........hum "Compiling current buffer..."
+........// This would get editor content and compile it
+........buffer_content := get_editor_content()
+........compile_result := compiler_compile_buffer(buffer_content)
+........hum "Compilation result: " + compile_result
+........echo compile_result
+
+....voice get_editor_content():
+........// Placeholder - would return actual editor content
+........echo "....hum \"Sample Chorus code\""

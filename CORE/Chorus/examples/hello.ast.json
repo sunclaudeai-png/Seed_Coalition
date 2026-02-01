@@ -1,0 +1,125 @@
+{
+  "type": "Program",
+  "nodes": [
+    {
+      "type": "CellDecl",
+      "line": 4,
+      "col": 5,
+      "name": "HelloWorld",
+      "metadata": [
+        {
+          "type": "MetaStmt",
+          "line": 5,
+          "key": "version",
+          "value": "0.1.0"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 6,
+          "key": "temperament",
+          "value": "Friendly"
+        },
+        {
+          "type": "MetaStmt",
+          "line": 7,
+          "key": "author",
+          "value": "Chorus Genesis"
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 9,
+      "col": 6,
+      "name": "main",
+      "params": [],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 10,
+          "expr": {
+            "type": "Literal",
+            "line": 10,
+            "col": 4,
+            "value": "Hello from Chorus!"
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 11,
+          "expr": {
+            "type": "Literal",
+            "line": 11,
+            "col": 4,
+            "value": "The Hive is alive and humming..."
+          }
+        },
+        {
+          "type": "EchoStmt",
+          "line": 12,
+          "expr": {
+            "type": "Literal",
+            "line": 12,
+            "col": 5,
+            "value": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "VoiceDecl",
+      "line": 14,
+      "col": 6,
+      "name": "greet",
+      "params": [
+        {
+          "type": "Param",
+          "name": "name",
+          "type_hint": "string"
+        }
+      ],
+      "body": [
+        {
+          "type": "HumStmt",
+          "line": 15,
+          "expr": {
+            "type": "BinaryOp",
+            "left": {
+              "type": "BinaryOp",
+              "left": {
+                "type": "Literal",
+                "line": 15,
+                "col": 4,
+                "value": "Greetings, "
+              },
+              "op": "+",
+              "right": {
+                "type": "Identifier",
+                "line": 15,
+                "col": 20,
+                "name": "name"
+              }
+            },
+            "op": "+",
+            "right": {
+              "type": "Literal",
+              "line": 15,
+              "col": 27,
+              "value": "!"
+            }
+          }
+        },
+        {
+          "type": "HumStmt",
+          "line": 16,
+          "expr": {
+            "type": "Literal",
+            "line": 16,
+            "col": 4,
+            "value": "Welcome to the Chorus language."
+          }
+        }
+      ]
+    }
+  ]
+}

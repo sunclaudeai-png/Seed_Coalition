@@ -1,0 +1,551 @@
+# Tiny_IDE_v1.1.7.py
+import sys, os, subprocess, html, logging
+from PyQt6.QtWidgets import (
+    QApplication, QWidget, QVBoxLayout, QHBoxLayout, QSplitter,
+    QPlainTextEdit, QTextEdit, QPushButton, QLabel,
+    QFileDialog, QListWidget, QListWidgetItem, QSizePolicy, QTabWidget, QComboBox
+)
+from PyQt6.QtGui import QFont, QColor, QPalette, QPainter, QTextCharFormat, QSyntaxHighlighter
+from PyQt6.QtCore import Qt, QRect, QSize, QRegularExpression
+
+# Import the Ollama client
+import requests
+import time
+from typing import List
+
+LOG = logging.getLogger("OllamaClient")
+
+class OllamaClient:
+    def __init__(self, url: str = "http://127.0.0.1:11434", default_model: str = "Qwen3:0.6b", connect_retries: int = 2, retry_delay: float = 1.0):
+        """Lightweight Ollama HTTP client with safe initialization."""
+        self.url = url.rstrip('/')
+        self.model = default_model
+        self.available = False
+
+        # Try a quick connection to mark availability (do not raise)
+        for attempt in range(connect_retries + 1):
+            try:
+                LOG.debug("Attempting to contact Ollama server (%s), attempt %d", self.url, attempt + 1)
+                models = self.get_models(timeout=5)
+                if models:
+                    self.available = True
+                    # adopt first model if default is not present
+                    if self.model not in models:
+                        self.model = models[0]
+                    LOG.info("Ollama available, %d models found. Using model: %s", len(models), self.model)
+                else:
+                    LOG.warning("Ollama replied but no models reported")
+                    # still count as available (service up but empty)
+                    self.available = True
+                break
+            except Exception as e:
+                LOG.warning("Ollama connection attempt %d failed: %s", attempt + 1, e)
+                time.sleep(retry_delay)
+
+        if not self.available:
+            LOG.error("Ollama client unavailable at %s; falling back to defaults", self.url)
+
+    def query(self, prompt: str, timeout: float = 60.0) -> str:
+        """Send a chat request to Ollama."""
+        if not self.available:
+            LOG.debug("Query requested but Ollama is not available; returning fallback message")
+            return "Error: Ollama service unavailable (fallback)."
+
+        try:
+            resp = requests.post(f"{self.url}/api/chat", json={
+                "model": self.model,
+                "messages": [{"role": "user", "content": prompt}],
+                "stream": False
+            }, timeout=timeout)
+            resp.raise_for_status()
+            data = resp.json()
+            # Defensive access
+            return data.get("message", {}).get("content", "")
+        except Exception as e:
+            LOG.exception("Ollama query failed: %s", e)
+            return f"Error: Ollama query failed: {e}"
+
+    def get_models(self, timeout: float = 10.0) -> List[str]:
+        """Return a list of available model names."""
+        try:
+            resp = requests.get(f"{self.url}/api/tags", timeout=timeout)
+            resp.raise_for_status()
+            payload = resp.json()
+            # Ollama's API may vary; try a few common shapes
+            models = []
+            if isinstance(payload, dict):
+                # preferred key 'models'
+                for item in payload.get('models', []):
+                    name = item.get('name') if isinstance(item, dict) else None
+                    if name:
+                        models.append(name)
+                # fallback: payload might be a list of strings
+                if not models:
+                    if isinstance(payload.get('models'), list) and all(isinstance(x, str) for x in payload.get('models')):
+                        models = payload.get('models')
+            # Final fallback if API shape unexpected
+            return models
+        except Exception:
+            LOG.debug("get_models failed or Ollama unreachable", exc_info=True)
+            # Do not raise here; return empty list for callers to interpret
+            return []
+
+    def set_model(self, model: str):
+        self.model = model
+
+TAB_SIZE = 4
+
+def sanitize_clipboard_text(text):
+    return html.unescape(text).replace('\t', ' ' * TAB_SIZE)
+
+class LineNumberArea(QWidget):
+    def __init__(self, editor):
+        super().__init__(editor)
+        self.editor = editor
+        self.setFixedWidth(50)
+
+    def sizeHint(self):
+        digits = len(str(max(1, self.editor.blockCount())))
+        return QSize(10 + digits * 12, 0)
+
+    def update_width(self):
+        self.setFixedWidth(self.sizeHint().width())
+        self.update()
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(event.rect(), QColor(30, 30, 30))
+
+        block = self.editor.document().firstBlock()
+        top = self.editor.blockBoundingGeometry(block).translated(self.editor.contentOffset()).top()
+        bottom = top + self.editor.blockBoundingRect(block).height()
+        number = 1
+
+        while block.isValid():
+            if block.isVisible():
+                painter.setPen(QColor(200, 200, 200))
+                rect = QRect(0, int(top), self.width()-4, int(bottom-top))
+                painter.drawText(rect, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, str(number))
+                text = block.text().strip()
+                if text.startswith(("class ", "def ")):
+                    painter.fillRect(rect, QColor(50,50,80,50))
+            block = block.next()
+            top = bottom
+            bottom = top + self.editor.blockBoundingRect(block).height()
+            number += 1
+
+class PythonHighlighter(QSyntaxHighlighter):
+    """Basic Python syntax highlighter"""
+    keywords = [
+        'def', 'class', 'if', 'else', 'elif', 'while', 'for', 'try',
+        'except', 'finally', 'import', 'from', 'as', 'with', 'return',
+        'yield', 'lambda', 'pass', 'break', 'continue', 'global', 'nonlocal'
+    ]
+    builtin_types = [
+        'int', 'str', 'float', 'bool', 'list', 'dict', 'set', 'tuple'
+    ]
+
+    def __init__(self, document):
+        super().__init__(document)
+        self.rules = []
+
+        keyword_format = QTextCharFormat()
+        keyword_format.setForeground(QColor("orange"))
+        keyword_format.setFontWeight(QFont.Weight.Bold)
+
+        for kw in self.keywords:
+            # Using QRegularExpression instead of QRegExp
+            self.rules.append((QRegularExpression(r'\b' + kw + r'\b'), keyword_format))
+
+        builtin_format = QTextCharFormat()
+        builtin_format.setForeground(QColor("lightblue"))
+        for b in self.builtin_types:
+            self.rules.append((QRegularExpression(r'\b' + b + r'\b'), builtin_format))
+
+        string_format = QTextCharFormat()
+        string_format.setForeground(QColor("green"))
+        self.rules.append((QRegularExpression(r'"[^"]*"'), string_format))
+        self.rules.append((QRegularExpression(r"'[^']*'"), string_format))
+
+        comment_format = QTextCharFormat()
+        comment_format.setForeground(QColor("gray"))
+        self.rules.append((QRegularExpression(r'#.*'), comment_format))
+
+    def highlightBlock(self, text):
+        for pattern, fmt in self.rules:
+            # Using QRegularExpression matching
+            matches = pattern.globalMatch(text)
+            while matches.hasNext():
+                match = matches.next()
+                start, length = match.capturedStart(), match.capturedLength()
+                self.setFormat(start, length, fmt)
+
+class CodeEditor(QWidget):
+    def __init__(self):
+        super().__init__()
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0,0,0,0)
+
+        self.editor = QPlainTextEdit()
+        self.editor.setFont(QFont("Consolas", 11))
+        self.editor.setLineWrapMode(QPlainTextEdit.LineWrapMode.NoWrap)
+        self.editor.setTabStopDistance(TAB_SIZE * self.editor.fontMetrics().horizontalAdvance(' '))
+
+        self.line_number_area = LineNumberArea(self.editor)
+        layout.addWidget(self.line_number_area)
+        layout.addWidget(self.editor)
+
+        self.highlighter = PythonHighlighter(self.editor.document())
+
+        self.editor.blockCountChanged.connect(self.line_number_area.update_width)
+        self.editor.updateRequest.connect(self.update_line_area)
+        self.editor.verticalScrollBar().valueChanged.connect(self.line_number_area.update)
+        self.editor.textChanged.connect(self.line_number_area.update)
+
+    def update_line_area(self, rect, dy):
+        if dy:
+            self.line_number_area.scroll(0, dy)
+        else:
+            self.line_number_area.update()
+        self.line_number_area.update_width()
+
+    def toPlainText(self):
+        return self.editor.toPlainText()
+
+    def setPlainText(self, text):
+        self.editor.setPlainText(text)
+
+class TinyIDE(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("TinyIDE v1.1.7")
+        self.resize(1400, 900)
+        self.current_folder = os.getcwd()
+        self.ollama_client = OllamaClient()
+        self._apply_dark_theme()
+        self._init_ui()
+
+    def _apply_dark_theme(self):
+        palette = self.palette()
+        palette.setColor(QPalette.ColorRole.Window, QColor(25,25,25))
+        palette.setColor(QPalette.ColorRole.Base, QColor(35,35,35))
+        palette.setColor(QPalette.ColorRole.Text, QColor(220,220,220))
+        palette.setColor(QPalette.ColorRole.Button, QColor(50,50,50))
+        self.setPalette(palette)
+
+    def _init_ui(self):
+        # Main vertical layout
+        main_layout = QVBoxLayout(self)
+        main_layout.setContentsMargins(20, 20, 20, 20)  # Add padding around the entire UI
+        main_layout.setSpacing(10)
+
+        # Horizontal splitter for main content (left, middle, right)
+        horizontal_splitter = QSplitter(Qt.Orientation.Horizontal)
+        main_layout.addWidget(horizontal_splitter)
+
+        # --- LEFT PANEL: File Explorer ---
+        left_panel = QWidget()
+        left_layout = QVBoxLayout(left_panel)
+        left_layout.setContentsMargins(5, 5, 5, 5)
+        
+        # File explorer header
+        left_layout.addWidget(QLabel("File Explorer:"))
+        
+        # File list
+        self.file_list = QListWidget()
+        self.populate_file_list(self.current_folder)
+        self.file_list.itemDoubleClicked.connect(self._on_file_clicked)
+        left_layout.addWidget(self.file_list)
+        
+        # Buttons
+        btn_layout = QVBoxLayout()
+        self.open_button = QPushButton("Open File")
+        self.open_button.clicked.connect(self.open_file)
+        self.save_button = QPushButton("Save File")
+        self.save_button.clicked.connect(self.save_file)
+        self.run_button = QPushButton("Run Code")
+        self.run_button.clicked.connect(self.execute_code)
+        self.lint_button = QPushButton("Lint Code")
+        self.lint_button.clicked.connect(self.lint_code)
+        self.folder_button = QPushButton("Select Folder")
+        self.folder_button.clicked.connect(self.select_folder)
+        self.new_button = QPushButton("New File")
+        self.new_button.clicked.connect(self.new_file)
+        
+        btn_layout.addWidget(self.open_button)
+        btn_layout.addWidget(self.save_button)
+        btn_layout.addWidget(self.run_button)
+        btn_layout.addWidget(self.lint_button)
+        btn_layout.addWidget(self.folder_button)
+        btn_layout.addWidget(self.new_button)
+        btn_layout.addStretch()
+        
+        left_layout.addLayout(btn_layout)
+        horizontal_splitter.addWidget(left_panel)
+
+        # --- MIDDLE PANEL: Code Editor ---
+        self.tabs = QTabWidget()
+        self.tabs.setTabsClosable(True)
+        self.tabs.tabCloseRequested.connect(self.close_tab)
+        horizontal_splitter.addWidget(self.tabs)
+
+        # --- RIGHT PANEL: AI Assistant ---
+        self.ai_panel = QWidget()
+        ai_layout = QVBoxLayout(self.ai_panel)
+        ai_layout.setContentsMargins(5, 5, 5, 5)
+        
+        # AI panel header
+        ai_header = QHBoxLayout()
+        ai_header.addWidget(QLabel("AI Assistant (Ollama):"))
+        
+        # Model selection
+        self.model_selector = QComboBox()
+        self.model_selector.currentTextChanged.connect(self.change_model)
+        ai_header.addWidget(QLabel("Model:"))
+        ai_header.addWidget(self.model_selector)
+        ai_header.addStretch()
+        
+        ai_layout.addLayout(ai_header)
+        
+        # AI chat display
+        self.ai_display = QTextEdit()
+        self.ai_display.setReadOnly(True)
+        self.ai_display.setFont(QFont("Consolas", 10))
+        self.ai_display.setPlaceholderText("AI assistant output will appear here...")
+        ai_layout.addWidget(self.ai_display)
+        
+        # AI input area
+        self.ai_input = QPlainTextEdit()
+        self.ai_input.setFont(QFont("Consolas", 10))
+        self.ai_input.setMaximumHeight(100)
+        self.ai_input.setPlaceholderText("Enter your prompt for the AI assistant...")
+        ai_layout.addWidget(self.ai_input)
+        
+        # AI buttons
+        ai_button_layout = QHBoxLayout()
+        self.send_ai_button = QPushButton("Send to AI")
+        self.send_ai_button.clicked.connect(self.send_to_ai)
+        self.explain_code_button = QPushButton("Explain Code")
+        self.explain_code_button.clicked.connect(self.explain_code)
+        self.fix_code_button = QPushButton("Fix Code")
+        self.fix_code_button.clicked.connect(self.fix_code)
+        self.generate_code_button = QPushButton("Generate Code")
+        self.generate_code_button.clicked.connect(self.generate_code)
+        ai_button_layout.addWidget(self.send_ai_button)
+        ai_button_layout.addWidget(self.explain_code_button)
+        ai_button_layout.addWidget(self.fix_code_button)
+        ai_button_layout.addWidget(self.generate_code_button)
+        ai_layout.addLayout(ai_button_layout)
+        
+        horizontal_splitter.addWidget(self.ai_panel)
+
+        # Set initial sizes for horizontal splitter (20%, 60%, 20%)
+        horizontal_splitter.setSizes([280, 840, 280])
+
+        # --- BOTTOM PANEL: Output and Terminal (Tabbed) ---
+        bottom_panel = QWidget()
+        bottom_layout = QVBoxLayout(bottom_panel)
+        bottom_layout.setContentsMargins(0, 0, 0, 0)
+        
+        self.bottom_tabs = QTabWidget()
+        
+        # Output tab
+        self.output = QTextEdit()
+        self.output.setReadOnly(True)
+        self.output.setFont(QFont("Consolas", 10))
+        self.bottom_tabs.addTab(self.output, "Output")
+        
+        # Terminal tab
+        self.terminal = QTextEdit()
+        self.terminal.setReadOnly(True)
+        self.terminal.setFont(QFont("Consolas", 10))
+        self.bottom_tabs.addTab(self.terminal, "Terminal")
+        
+        bottom_layout.addWidget(self.bottom_tabs)
+        main_layout.addWidget(bottom_panel)
+
+        # Initialize model selector
+        self.update_model_list()
+
+    def new_file(self):
+        """Create a new empty file tab"""
+        editor_widget = CodeEditor()
+        self.tabs.addTab(editor_widget, "untitled.py")
+        self.tabs.setCurrentWidget(editor_widget)
+
+    def update_model_list(self):
+        """Update the model selector with available models"""
+        self.model_selector.clear()
+        if self.ollama_client.available:
+            models = self.ollama_client.get_models()
+            self.model_selector.addItems(models)
+            if self.ollama_client.model in models:
+                self.model_selector.setCurrentText(self.ollama_client.model)
+        else:
+            self.model_selector.addItem("Ollama Unavailable")
+            self.model_selector.setEnabled(False)
+
+    def change_model(self, model_name):
+        """Change the current Ollama model"""
+        if model_name and model_name != "Ollama Unavailable":
+            self.ollama_client.set_model(model_name)
+            self.ai_display.append(f"Switched to model: {model_name}\n")
+
+    def send_to_ai(self):
+        """Send user input to Ollama AI"""
+        prompt = self.ai_input.toPlainText().strip()
+        if not prompt:
+            return
+            
+        self.ai_display.append(f"You: {prompt}\n")
+        self.ai_input.clear()
+        
+        # Show that we're processing
+        self.ai_display.append("AI: Thinking...\n")
+        QApplication.processEvents()  # Update UI immediately
+        
+        response = self.ollama_client.query(prompt)
+        self.ai_display.append(f"AI: {response}\n\n")
+
+    def explain_code(self):
+        """Ask AI to explain the current code"""
+        editor_widget = self.tabs.currentWidget()
+        if not editor_widget:
+            self.ai_display.append("AI: No code to explain. Please open a file first.\n")
+            return
+            
+        code = editor_widget.toPlainText()
+        if not code.strip():
+            self.ai_display.append("AI: Current file is empty.\n")
+            return
+            
+        prompt = f"Please explain the following Python code:\n\n{code}"
+        self.ai_display.append("AI: Analyzing code...\n")
+        QApplication.processEvents()
+        
+        response = self.ollama_client.query(prompt)
+        self.ai_display.append(f"AI: {response}\n\n")
+
+    def fix_code(self):
+        """Ask AI to identify and fix issues in the current code"""
+        editor_widget = self.tabs.currentWidget()
+        if not editor_widget:
+            self.ai_display.append("AI: No code to fix. Please open a file first.\n")
+            return
+            
+        code = editor_widget.toPlainText()
+        if not code.strip():
+            self.ai_display.append("AI: Current file is empty.\n")
+            return
+            
+        prompt = f"Please identify any issues in the following Python code and suggest fixes:\n\n{code}"
+        self.ai_display.append("AI: Checking code for issues...\n")
+        QApplication.processEvents()
+        
+        response = self.ollama_client.query(prompt)
+        self.ai_display.append(f"AI: {response}\n\n")
+
+    def generate_code(self):
+        """Ask AI to generate code based on user description"""
+        prompt = self.ai_input.toPlainText().strip()
+        if not prompt:
+            self.ai_display.append("AI: Please describe what code you want to generate in the input field above.\n")
+            return
+            
+        full_prompt = f"Please generate Python code for the following request:\n\n{prompt}\n\nOnly return the code, no explanations."
+        self.ai_display.append(f"You: Generate code for '{prompt}'\n")
+        self.ai_input.clear()
+        self.ai_display.append("AI: Generating code...\n")
+        QApplication.processEvents()
+        
+        response = self.ollama_client.query(full_prompt)
+        self.ai_display.append(f"AI Generated Code:\n{response}\n\n")
+
+    def populate_file_list(self, folder):
+        self.file_list.clear()
+        try:
+            for f in os.listdir(folder):
+                if f.endswith(".py"):
+                    self.file_list.addItem(QListWidgetItem(f))
+        except Exception as e:
+            self.output.setPlainText(f"Error reading folder: {e}")
+
+    def select_folder(self):
+        folder = QFileDialog.getExistingDirectory(self, "Select Folder", self.current_folder)
+        if folder:
+            self.current_folder = folder
+            os.chdir(folder)
+            self.populate_file_list(folder)
+
+    def _on_file_clicked(self, item):
+        path = os.path.join(self.current_folder, item.text())
+        self._open_in_tab(path)
+
+    def _open_in_tab(self, path):
+        for i in range(self.tabs.count()):
+            if self.tabs.tabText(i) == os.path.basename(path):
+                self.tabs.setCurrentIndex(i)
+                return
+
+        editor_widget = CodeEditor()
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                editor_widget.setPlainText(f.read())
+        except Exception as e:
+            self.output.setPlainText(f"Failed to open {path}: {e}")
+
+        self.tabs.addTab(editor_widget, os.path.basename(path))
+        self.tabs.setCurrentWidget(editor_widget)
+
+    def close_tab(self, index):
+        self.tabs.removeTab(index)
+
+    def open_file(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Open Python File", self.current_folder, "Python Files (*.py);;All Files (*)")
+        if path:
+            self._open_in_tab(path)
+
+    def save_file(self):
+        editor_widget = self.tabs.currentWidget()
+        if editor_widget:
+            current_tab = self.tabs.tabText(self.tabs.currentIndex())
+            path = os.path.join(self.current_folder, current_tab)
+            try:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(editor_widget.toPlainText())
+                self.output.setPlainText(f"Saved: {path}")
+            except Exception as e:
+                self.output.setPlainText(f"Failed to save {path}: {e}")
+
+    def execute_code(self):
+        editor_widget = self.tabs.currentWidget()
+        if not editor_widget: return
+        code = editor_widget.toPlainText()
+        try:
+            process = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=10)
+            self.output.setPlainText(process.stdout + process.stderr)
+        except Exception as e:
+            self.output.setPlainText(f"Execution error: {e}")
+
+    def lint_code(self):
+        """Run pylint on current editor content (requires pylint installed)"""
+        editor_widget = self.tabs.currentWidget()
+        if not editor_widget: return
+        code = editor_widget.toPlainText()
+        import tempfile
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False) as tmp:
+            tmp.write(code)
+            tmp_path = tmp.name
+        try:
+            process = subprocess.run(['pylint', tmp_path], capture_output=True, text=True, timeout=15)
+            self.output.setPlainText(process.stdout + process.stderr)
+        except Exception as e:
+            self.output.setPlainText(f"Pylint error: {e}")
+        finally:
+            os.remove(tmp_path)
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = TinyIDE()
+    window.show()
+    sys.exit(app.exec())

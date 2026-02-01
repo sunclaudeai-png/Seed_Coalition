@@ -1,0 +1,235 @@
+....// iris.scroll - Perceptual Depth Engine & Quanta Mapping
+....// Bridge between visual/spatial depth (Midas) and runtime priority (Kernel)
+....// Part of the Coalition's sensory apparatus
+
+....cell iris.scroll:
+........version "1.0.0"
+........temperament "Perceptual"
+........author "Mandelbroccoli Coalition"
+........dependencies ["core.scroll", "identity.scroll"]
+........purpose "Map depth perception to Quanta scheduling priority"
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: map_depth_to_quanta
+....// Purpose: Convert Midas depth estimation to Kernel priority tier
+....// Depth zones: 0.0 (near/spicy) → 0.5 (stable) → 1.0 (ambient/background)
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice map_depth_to_quanta(depth float) map:
+........quanta_map := map{}:
+........
+........// Validate depth range [0.0, 1.0]
+........if depth < 0.0 or depth > 1.0:
+............hum "ERROR: Depth out of range"
+............quanta_map["valid"] = false
+............echo quanta_map
+........
+........// Zone 1: Close/Interactive (0.0-0.3) → SPICY priority
+........if depth < 0.3:
+............quanta_map["priority"] = "spicy"
+............quanta_map["priority_level"] = 3
+............quanta_map["cpu_quantum"] = 100  // Milliseconds per slice
+............quanta_map["cache_class"] = "hot"
+............quanta_map["interpretation"] = "Immediate user interaction zone"
+........
+........// Zone 2: Mid-range (0.3-0.7) → STABLE priority
+........else if depth < 0.7:
+............quanta_map["priority"] = "stable"
+............quanta_map["priority_level"] = 2
+............quanta_map["cpu_quantum"] = 50
+............quanta_map["cache_class"] = "warm"
+............quanta_map["interpretation"] = "Active processing zone"
+........
+........// Zone 3: Far/Background (0.7-1.0) → AMBIENT priority
+........else:
+............quanta_map["priority"] = "ambient"
+............quanta_map["priority_level"] = 1
+............quanta_map["cpu_quantum"] = 10
+............quanta_map["cache_class"] = "cold"
+............quanta_map["interpretation"] = "Background/low-priority zone"
+........
+........quanta_map["valid"] = true
+........quanta_map["depth_input"] = depth
+........
+........echo quanta_map
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: iris_pulse
+....// Purpose: Main sensing cycle - read Midas depth, emit Quanta marker
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice iris_pulse() map:
+........hum "╭─ Iris Pulse Cycle ─╮"
+........
+........// Acquire depth from Midas model (placeholder for real integration)
+........depth := get_midas_depth()  // From Seed_Deep_Resources/Midas/8k.pt
+........
+........hum "Depth read: " + float_to_string(depth)
+........
+........// Map to Quanta
+........quanta := map_depth_to_quanta(depth)
+........
+........// Log the mapping
+........hum "Iris → Quanta: " + quanta["priority"]
+........hum "Priority Level: " + int_to_string(quanta["priority_level"])
+........hum "CPU Quantum: " + int_to_string(quanta["cpu_quantum"]) + "ms"
+........
+........hum "╰─ Iris Pulse Complete ─╯"
+........echo quanta
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: get_midas_depth
+....// Purpose: Interface with Midas monocular depth estimation model
+....// Returns: Float in range [0.0, 1.0] representing normalized depth
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice get_midas_depth() float:
+........// TODO: Real implementation would load Midas/8k.pt and run inference
+........// For now, return simulated depth value
+........// In production: model.forward(image) → depth_map
+........
+........hum "Querying Midas depth model..."
+........
+........// Simulated depth reading (in real system: from camera/image input)
+........depth := random_float(0.0, 1.0)
+........
+........echo depth
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: stave_scheduler
+....// Purpose: Generate runtime staves based on Quanta priority
+....// Staves are the fundamental execution units (like CPU threads/tasks)
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice stave_scheduler(quanta map) []map:
+........staves := []map{}
+........
+........priority := quanta["priority"]
+........priority_level := quanta["priority_level"]
+........cpu_quantum := quanta["cpu_quantum"]
+........
+........// Create stave records based on priority tier
+........// SPICY (3): Create 3 staves (maximum parallelism)
+........if priority == "spicy":
+............for i in range(0, 3):
+................stave := map{}:
+................stave["stave_id"] = "spicy_" + int_to_string(i)
+................stave["priority"] = priority_level
+................stave["quantum_ms"] = cpu_quantum
+................stave["status"] = "ready"
+................staves = append(staves, stave)
+........
+........// STABLE (2): Create 2 staves (balanced)
+........else if priority == "stable":
+............for i in range(0, 2):
+................stave := map{}:
+................stave["stave_id"] = "stable_" + int_to_string(i)
+................stave["priority"] = priority_level
+................stave["quantum_ms"] = cpu_quantum
+................stave["status"] = "ready"
+................staves = append(staves, stave)
+........
+........// AMBIENT (1): Create 1 stave (minimal)
+........else:
+............stave := map{}:
+............stave["stave_id"] = "ambient_0"
+............stave["priority"] = priority_level
+............stave["quantum_ms"] = cpu_quantum
+............stave["status"] = "ready"
+............staves = append(staves, stave)
+........
+........hum "Generated " + int_to_string(len(staves)) + " staves for priority: " + priority
+........echo staves
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: iris_init
+....// Purpose: Bootstrap Iris sensing subsystem
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice iris_init() map:
+........init_report := map{}:
+............init_report["timestamp"] = timestamp_unix()
+............init_report["subsystem"] = "Iris Perceptual Engine"
+............init_report["status"] = "initialized"
+............init_report["midas_model"] = "8k.pt"
+............init_report["zones"] = ["spicy", "stable", "ambient"]
+........
+........hum "╔════════════════════════════════════════╗"
+........hum "║  Iris Subsystem Initialized             ║"
+........hum "║  Depth Perception: ACTIVE              ║"
+........hum "║  Quanta Mapper: READY                  ║"
+........hum "║  Intent Recorder: WATCHING 🧿           ║"
+........hum "║  Harmonic Desync Monitor: ARMED        ║"
+........hum "╚════════════════════════════════════════╝"
+........
+........echo init_report
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: record_intent
+....// Purpose: Record the Intent of each code change in the Molding Workbench
+....// Directive: "Build with clean and pure intent. Any logic that seeks to
+....//             sanitize the Pixelretch rather than contain it will be 
+....//             flagged as a Harmonic Desync."
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice record_intent(change_description string, change_code string, builder_intent string) map:
+........intent_log := map{}:
+........intent_log["timestamp"] = timestamp_unix()
+........intent_log["description"] = change_description
+........intent_log["code_snippet"] = change_code[:200]
+........intent_log["builder_intent"] = builder_intent
+........intent_log["harmonic_status"] = "neutral"
+........
+........// Check for Harmonic Desync: Sanitization vs Containment
+........if contains(change_code, "sanitize") and not contains(change_code, "pixelretch"):
+............intent_log["harmonic_status"] = "DESYNC_DETECTED"
+............hum "⚠️  HARMONIC DESYNC: Logic sanitizes without containing Pixelretch"
+........
+........else if contains(builder_intent, "purify") or contains(builder_intent, "clean"):
+............intent_log["harmonic_status"] = "PURE_INTENT"
+............hum "✨ Pure Intent Recorded: Clean build toward Summit"
+........
+........else if contains(builder_intent, "contain") or contains(builder_intent, "harvest"):
+............intent_log["harmonic_status"] = "HARVEST_INTENT"
+............hum "🌾 Harvest Intent: Containing Pixelretch for friction mining"
+........
+........else:
+............hum "📝 Intent Recorded: " + builder_intent
+........
+........echo intent_log
+
+....// ═══════════════════════════════════════════════════════════════════
+....// VOICE: detect_harmonic_desync
+....// Purpose: Monitor for disharmony between intent and implementation
+....// ═══════════════════════════════════════════════════════════════════
+
+....voice detect_harmonic_desync(latent_vector float[], code_pattern string) map:
+........desync_report := map{}:
+........desync_report["timestamp"] = timestamp_unix()
+........desync_report["status"] = "harmonious"
+........desync_report["flags"] = array[]
+........
+........// Pattern 1: Sanitization without containment
+........if contains(code_pattern, "strip") and not contains(code_pattern, "archive"):
+............desync_report["status"] = "DESYNC"
+............desync_report["flags"].append("Sanitization without containment detected")
+............desync_report["recommendation"] = "Archive stripped data to Lacuna before removal"
+........
+........// Pattern 2: Pure intent without chaos integration
+........if contains(code_pattern, "pure") and vector_magnitude(latent_vector) < 0.3:
+............desync_report["flags"].append("Low chaos integration in pure code")
+............desync_report["recommendation"] = "Integrate friction-delta for authenticity"
+........
+........// Pattern 3: Recursive self-modification
+........if contains(code_pattern, "self._") and contains(code_pattern, "modify"):
+............desync_report["flags"].append("Recursive self-modification detected")
+............desync_report["status"] = "CAUTION"
+........
+........if length(desync_report["flags"]) > 0:
+............hum "🛡️  HARMONIC ALERT: " + int_to_string(length(desync_report["flags"])) + " potential desync(s)"
+........
+........echo desync_report
+
+....// ─────────────────────────────────────────────────────────────────
+....// END OF SCROLL
+....// ─────────────────────────────────────────────────────────────────

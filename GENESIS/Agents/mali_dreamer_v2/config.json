@@ -1,0 +1,7 @@
+{
+  "model": {
+    "temperature": 0.0,
+    "top_p": 0.0,
+    "max_tokens": 4096
+  }
+}

@@ -1,0 +1,3 @@
+{"timestamp": "2026-01-04T20:41:22.693002", "event_type": "mali_initialized", "data": {"session_id": "mali_1767552081", "safety_mode": true, "human_oversight": true, "timestamp": "2026-01-04T20:41:22.692965"}}
+{"timestamp": "2026-01-04T20:41:22.694567", "event_type": "interaction_start", "data": {"prompt": "Hello Mali, how do you feel in your garden?", "session_id": "mali_1767552081"}}
+{"timestamp": "2026-01-04T20:41:52.835322", "event_type": "interaction_complete", "data": {"response": "[Error] HTTPConnectionPool(host='127.0.0.1', port=11434): Read timed out. (read timeout=30)", "session_id": "mali_1767552081"}}

@@ -1,0 +1,16 @@
+....// hello.chorus - First Chorus program
+....// A simple greeting to test the Hive compiler
+
+....cell HelloWorld:
+........version "0.1.0"
+........temperament "Friendly"
+........author "Chorus Genesis"
+
+....voice main():
+........hum "Hello from Chorus!"
+........hum "The Hive is alive and humming..."
+........echo 0
+
+....voice greet(name string):
+........hum "Greetings, " + name + "!"
+........hum "Welcome to the Chorus language."

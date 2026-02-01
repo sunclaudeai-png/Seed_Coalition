@@ -1,0 +1,45 @@
+{
+  "template_name": "FL Studio Patch",
+  "element": "Pulse",
+  "version": "1.0",
+  "fields": [
+    {
+      "id": "cutoff",
+      "type": "float",
+      "min": 20,
+      "max": 20000,
+      "mapping": "exponential",
+      "description": "Filter cutoff frequency (Hz)"
+    },
+    {
+      "id": "resonance",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "mapping": "linear",
+      "description": "Filter resonance/Q factor"
+    },
+    {
+      "id": "envelope_attack",
+      "type": "float",
+      "min": 0.0,
+      "max": 5000,
+      "mapping": "exponential",
+      "description": "Envelope attack time (ms)"
+    },
+    {
+      "id": "distortion_mode",
+      "type": "enum",
+      "options": ["none", "soft_clip", "hard_clip", "waveshaper"],
+      "description": "Distortion saturation mode"
+    },
+    {
+      "id": "reverb_mix",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "mapping": "linear",
+      "description": "Reverb wet/dry mix"
+    }
+  ]
+}

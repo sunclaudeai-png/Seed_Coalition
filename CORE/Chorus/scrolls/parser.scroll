@@ -1,0 +1,111 @@
+....// parser.scroll - Parses tokens into Abstract Syntax Tree
+....// Syntax analysis for the Hive compiler
+
+....cell Parser:
+........version "0.1.0"
+........temperament "Structural"
+........dependencies ["core.scroll", "lexer.scroll"]
+
+....voice parse(tokens []Token) AST:
+........hum "Parsing tokens into AST..."
+........
+........ast := AST{
+............type: "Program",
+............nodes: []ASTNode{}
+........}
+........
+........// Simple parsing with Stave support
+........current_voice := ASTNode{}
+........current_stave := ASTNode{}
+........
+........for token in tokens:
+............if token.type == "STAVE":
+................// Start a new stave
+................current_stave = ASTNode{
+....................type: "StaveDecl",
+....................name: "",
+....................meta: "",
+....................voices: []ASTNode{}
+................}
+............elif token.type == "IDENT":
+................// Assign ident to current stave name or current voice name
+................if current_stave.type == "StaveDecl" and current_stave.name == "":
+........................current_stave.name = token.value
+................elif current_voice.type == "VoiceDecl" and current_voice.name == "":
+........................current_voice.name = token.value
+............elif token.type == "META" and current_stave.type == "StaveDecl":
+................// Stave meta instruction
+................current_stave.meta = token.value
+............elif token.type == "VOICE":
+................// Finish previous voice if present
+................if current_voice.type == "VoiceDecl":
+........................if current_stave.type == "StaveDecl":
+................................current_stave.voices = append(current_stave.voices, current_voice)
+........................else:
+................................ast.nodes = append(ast.nodes, current_voice)
+................// Start a new voice
+................current_voice = ASTNode{
+....................type: "VoiceDecl",
+....................name: "",
+....................body: []ASTNode{}
+................}
+............elif token.type == "HUM":
+................hum_node := ASTNode{
+....................type: "HumStatement",
+....................value: ""
+................}
+................current_voice.body = append(current_voice.body, hum_node)
+............elif token.type == "STRING":
+................// Attach string to last hum statement
+................if len(current_voice.body) > 0:
+........................last_idx := len(current_voice.body) - 1
+........................current_voice.body[last_idx].value = token.value
+........// Flush any trailing voice or stave
+........if current_voice.type == "VoiceDecl":
+............if current_stave.type == "StaveDecl":
+................current_stave.voices = append(current_stave.voices, current_voice)
+............else:
+................ast.nodes = append(ast.nodes, current_voice)
+........if current_stave.type == "StaveDecl":
+............ast.nodes = append(ast.nodes, current_stave)
+........
+........echo ast
+
+....voice validate_syntax(ast AST) bool:
+........hum "Validating syntax tree..."
+........
+........// Basic validation
+........if len(ast.nodes) == 0:
+............hum "Warning: Empty program"
+............echo false
+........
+........// Check for main voice (search staves as well)
+........has_main := false
+........for node in ast.nodes:
+............if node.type == "VoiceDecl" and node.name == "main":
+................has_main = true
+............elif node.type == "StaveDecl":
+................for v in node.voices:
+....................if v.type == "VoiceDecl" and v.name == "main":
+........................has_main = true
+........
+........if not has_main:
+............hum "Warning: No main voice found"
+........
+........echo true
+
+....voice print_ast(ast AST):
+........hum "Abstract Syntax Tree:"
+........for node in ast.nodes:
+............print_node(node, 0)
+
+....voice print_node(node ASTNode, indent int):
+........spaces := repeat(" ", indent * 2)
+........hum spaces + node.type + ": " + node.name
+........if node.type == "StaveDecl":
+............hum spaces + "  meta: " + node.meta
+............for v in node.voices:
+................print_node(v, indent + 1)
+........else:
+............for child in node.body:
+................print_node(child, indent + 1)

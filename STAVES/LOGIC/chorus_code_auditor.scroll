@@ -1,0 +1,353 @@
+....// chorus_code_auditor.scroll - Code Analysis & Optimization Agent
+....// Part of the SEED™ system's Language Tools (Chorus)
+....// Analyzes C codebases via semantic compression, genealogy tracking, and performance analysis
+....// Self-compiles within the Hive runtime and operates via .cpdx execution model
+
+....cell chorus_code_auditor.scroll:
+........version "1.0.0"
+........temperament "Analytical"
+........author "SEED™ Coalition - Language Tools"
+........dependencies ["identity.scroll", "core.scroll"]
+........purpose "Semantic code analysis, genealogy extraction, performance flagging, optimization synthesis"
+
+....// ═══════════════════════════════════════════════════════════════════════════════
+....// VOICE: parse_c_file
+....// Purpose: Extract semantic structure from C source, stripping syntax noise
+....// Returns: Compressed representation of code intent
+....// ═══════════════════════════════════════════════════════════════════════════════
+
+....voice parse_c_file(filepath string, filename string) map:
+........hum "Beginning semantic extraction from C codebase"
+........
+........// Load C file contents
+........file_content := load_file(filepath)
+........
+........// Extract function signatures and purpose
+........functions := extract_functions(file_content)
+........macros := extract_macros(file_content)
+........includes := extract_includes(file_content)
+........
+........// Semantic compression: identify patterns
+........patterns := identify_patterns(file_content)
+........
+........// Build compressed representation
+........semantic_model := {
+............"functions": functions,
+............"macros": macros,
+............"includes": includes,
+............"patterns": patterns,
+............"line_count": count_lines(file_content),
+............"complexity": estimate_cyclomatic(functions),
+............"has_unsafe_patterns": detect_unsafe(patterns)
+........}
+........
+........hum "Semantic extraction complete - intent model built"
+........echo semantic_model
+
+....// ═══════════════════════════════════════════════════════════════════════════════
+....// VOICE: analyze_genealogy
+....// Purpose: Trace code evolution, detect intent lineage, identify design patterns
+....// Returns: Evolution tree and intent narrative
+....// ═══════════════════════════════════════════════════════════════════════════════
+
+....voice analyze_genealogy(semantic_model map, source_string string) map:
+........hum "Tracing genealogical intent lineage"
+........
+........// Detect design patterns that reveal evolutionary intent
+........patterns_detected := []
+........
+........// Pattern 1: Optimization progression (if X then Y then Z optimized)
+........if contains_pattern(source_string, "optimization|refactor|improve") then:
+............patterns_detected := append(patterns_detected, "iterative_optimization")
+........endif
+........
+........// Pattern 2: Legacy cruft (if old #ifdefs or version guards)
+........if contains_pattern(source_string, "#ifdef|#if defined") then:
+............patterns_detected := append(patterns_detected, "legacy_compatibility_layer")
+........endif
+........
+........// Pattern 3: Algorithmic evolution (multiple implementations of same concept)
+........if has_duplicate_logic(semantic_model.functions) then:
+............patterns_detected := append(patterns_detected, "algorithmic_exploration")
+........endif
+........
+........genealogy := {
+............"patterns": patterns_detected,
+............"narrative": synthesize_narrative(patterns_detected),
+............"depth": estimate_generation_count(semantic_model),
+............"likely_intent": infer_intent(patterns_detected, semantic_model)
+........}
+........
+........hum "Genealogy analysis complete - lineage understood"
+........echo genealogy
+
+....// ═══════════════════════════════════════════════════════════════════════════════
+....// VOICE: flag_performance_issues
+....// Purpose: Detect patterns that violate learned performance best practices
+....// Returns: List of ethical/performance flags with severity
+....// ═══════════════════════════════════════════════════════════════════════════════
+
+....voice flag_performance_issues(semantic_model map, source_string string) map:
+........hum "Scanning for performance anti-patterns and ethical flags"
+........
+........flags := []
+........
+........// Flag 1: Unbounded loops or recursion
+........if pattern_match(source_string, "while\\(1\\)|while\\(true\\)") then:
+............flags := append(flags, {
+................"severity": "high",
+................"type": "infinite_loop",
+................"description": "Unbounded infinite loop detected - potential DoS vector",
+................"ethical": true
+............})
+........endif
+........
+........// Flag 2: Buffer operations without bounds checking
+........if pattern_match(source_string, "strcpy|sprintf|gets") then:
+............flags := append(flags, {
+................"severity": "critical",
+................"type": "unsafe_string_operation",
+................"description": "Unsafe string function detected - memory corruption risk",
+................"ethical": true
+............})
+........endif
+........
+........// Flag 3: Lack of error handling in critical paths
+........if semantic_model.has_unsafe_patterns and not has_error_handling(source_string) then:
+............flags := append(flags, {
+................"severity": "medium",
+................"type": "missing_error_handling",
+................"description": "Critical operations without error checking detected",
+................"ethical": true
+............})
+........endif
+........
+........// Flag 4: Excessive complexity (cyclomatic > 15)
+........if semantic_model.complexity > 15 then:
+............flags := append(flags, {
+................"severity": "medium",
+................"type": "high_complexity",
+................"description": concat("Cyclomatic complexity ", semantic_model.complexity, " - consider refactoring"),
+................"ethical": false
+............})
+........endif
+........
+........result := {
+............"flags": flags,
+............"flag_count": count(flags),
+............"critical_count": count_by_severity(flags, "critical"),
+............"overall_risk": assess_risk(flags)
+........}
+........
+........hum "Performance analysis complete - risk assessment delivered"
+........echo result
+
+....// ═══════════════════════════════════════════════════════════════════════════════
+....// VOICE: synthesize_optimizations
+....// Purpose: Generate 3-5 alternative implementations with varying trade-offs
+....// Returns: List of optimization suggestions with reasoning
+....// ═══════════════════════════════════════════════════════════════════════════════
+
+....voice synthesize_optimizations(semantic_model map, genealogy map, flags map) list:
+........hum "Generating optimization variants"
+........
+........optimizations := []
+........
+........// Optimization variant 1: Safety-first (replace unsafe functions)
+........if count(filter(flags.flags, x => x.severity = "critical")) > 0 then:
+............optimizations := append(optimizations, {
+................"variant": 1,
+................"name": "Safety-First Refactoring",
+................"focus": "eliminate unsafe patterns",
+................"description": "Replace strcpy with strncpy, gets with fgets, add bounds checking",
+................"tradeoff": "minimal performance impact, maximum safety",
+................"estimated_diff": "safety +95%, complexity +5%"
+............})
+........endif
+........
+........// Optimization variant 2: Performance (algorithm optimization)
+........if contains(genealogy.patterns, "algorithmic_exploration") then:
+............optimizations := append(optimizations, {
+................"variant": 2,
+................"name": "Algorithm Optimization",
+................"focus": "improve computational efficiency",
+................"description": "Select best-performing algorithm variant, optimize memory access patterns",
+................"tradeoff": "performance +30-50%, complexity stable",
+................"estimated_diff": "speed +2-3x, memory -10-20%"
+............})
+........endif
+........
+........// Optimization variant 3: Modernization (use safer language features if C99+)
+........optimizations := append(optimizations, {
+............"variant": 3,
+............"name": "Language Feature Modernization",
+............"focus": "leverage modern C features",
+............"description": "Use variable-length arrays, restrict pointers, inline functions",
+............"tradeoff": "better optimization opportunities, requires C99+ compiler",
+............"estimated_diff": "readability +40%, potential perf +10%"
+........})
+........
+........// Optimization variant 4: Simplification
+........if semantic_model.complexity > 10 then:
+............optimizations := append(optimizations, {
+................"variant": 4,
+................"name": "Complexity Reduction",
+................"focus": "decompose into smaller units",
+................"description": "Extract helper functions, reduce nesting depth, clarify logic flow",
+................"tradeoff": "maintainability +60%, slight function call overhead",
+................"estimated_diff": "cyclomatic complexity -40%, readability +70%"
+............})
+........endif
+........
+........hum "Optimization variants synthesized"
+........echo optimizations
+
+....// ═══════════════════════════════════════════════════════════════════════════════
+....// VOICE: generate_audit_report
+....// Purpose: Compile all analyses into comprehensive markdown report
+....// Returns: Formatted audit report with genealogy, flags, and suggestions
+....// ═══════════════════════════════════════════════════════════════════════════════
+
+....voice generate_audit_report(filepath string, semantic map, genealogy map, flags map, optimizations list) string:
+........hum "Synthesizing comprehensive audit report"
+........
+........timestamp := timestamp_unix()
+........datstring := call_identity_voice(filepath, timestamp)
+........sml_token := call_emit_sml(datstring)
+........
+........report := concat(
+............"# Chorus Code Auditor Report\n\n",
+............"**File**: ", filepath, "\n",
+............"**Generated**: ", timestamp, "\n",
+............"**Provenance**: ", sml_token, "\n\n",
+............
+............"## Semantic Compression\n\n",
+............semantic_to_markdown(semantic), "\n\n",
+............
+............"## Genealogy & Intent Lineage\n\n",
+............genealogy_to_markdown(genealogy), "\n\n",
+............
+............"## Performance & Ethical Flags\n\n",
+............flags_to_markdown(flags), "\n\n",
+............
+............"## Suggested Optimizations\n\n",
+............optimizations_to_markdown(optimizations), "\n\n",
+............
+............"---\n",
+............"*Generated by SEED™ Chorus Code Auditor*\n"
+........)
+........
+........hum "Report generation complete"
+........echo report
+
+....// ═══════════════════════════════════════════════════════════════════════════════
+....// VOICE: audit_c_file (Main Entry Point)
+....// Purpose: Orchestrate full audit pipeline
+....// Returns: Complete audit with report, optimized variant suggestion, and benchmarks
+....// ═══════════════════════════════════════════════════════════════════════════════
+
+....voice audit_c_file(filepath string) map:
+........hum "Beginning Chorus Code Audit - Loading compiled utility modules"
+........start_time := time_now()
+........
+........// Validate file exists
+........if not file_exists(filepath) then:
+............echo "ERROR: File not found - " + filepath
+............exit 1
+........endif
+........
+........filename := extract_filename(filepath)
+........
+........// Phase 1: Semantic Extraction via c_parser.cpdx module
+........hum "Phase 1: Loading c_parser module"
+........c_parser_module := load_cpdx("fruit/c_parser.cpdx")
+........semantic_model := invoke_voice(c_parser_module, "parse_c_file", [filepath, filename])
+........
+........// Phase 2: Genealogy Analysis via genealogy_analyzer.cpdx module
+........hum "Phase 2: Loading genealogy_analyzer module"
+........source := load_file(filepath)
+........genealogy_module := load_cpdx("fruit/genealogy_analyzer.cpdx")
+........genealogy := invoke_voice(genealogy_module, "analyze_genealogy", [semantic_model, source])
+........
+........// Phase 3: Performance Flagging via performance_analyzer.cpdx module
+........hum "Phase 3: Loading performance_analyzer module"
+........perf_module := load_cpdx("fruit/performance_analyzer.cpdx")
+........performance_flags := invoke_voice(perf_module, "flag_performance_issues", [semantic_model, source])
+........
+........// Phase 4: Optimization Synthesis via optimization_synthesizer.cpdx module
+........hum "Phase 4: Loading optimization_synthesizer module"
+........optim_module := load_cpdx("fruit/optimization_synthesizer.cpdx")
+........optimizations := invoke_voice(optim_module, "synthesize_optimizations", [semantic_model, genealogy, performance_flags])
+........
+........// Phase 5: Report Generation via report_generator.cpdx module
+........hum "Phase 5: Loading report_generator module"
+........report_module := load_cpdx("fruit/report_generator.cpdx")
+........report := invoke_voice(report_module, "generate_audit_report", [filepath, semantic_model, genealogy, performance_flags, optimizations])
+........
+........// Phase 6: Save report
+........report_path := concat(filename, "_audit_report.md")
+........save_file(report_path, report)
+........
+........elapsed := time_now() - start_time
+........
+........result := {
+............"success": true,
+............"filepath": filepath,
+............"report_path": report_path,
+............"semantic_model": semantic_model,
+............"genealogy": genealogy,
+............"flags": performance_flags,
+............"optimizations": optimizations,
+............"elapsed_seconds": elapsed,
+............"status": "audit_complete"
+........}
+........
+........hum concat("Chorus Code Audit complete in ", elapsed, "s")
+........echo result
+
+....// ═══════════════════════════════════════════════════════════════════════════════
+....// MODULE COMPOSITION: All utilities are now self-hosted as compiled .cpdx artifacts
+....// ═══════════════════════════════════════════════════════════════════════════════
+
+....// This architecture is pure and elegant:
+....// - Each utility is compiled to its own .cpdx artifact with DAT_String provenance
+....// - Hive runtime loads them on demand through voice composition
+....// - No external dependencies - fully self-hosted within SEED™ infrastructure
+....// - Each module is independently versioned and tracked
+....// 
+....// Module Registry:
+....// 1. c_parser.cpdx              → parse_c_file() implementation
+....// 2. genealogy_analyzer.cpdx     → analyze_genealogy() implementation  
+....// 3. performance_analyzer.cpdx   → flag_performance_issues() implementation
+....// 4. optimization_synthesizer.cpdx → synthesize_optimizations() implementation
+....// 5. report_generator.cpdx       → generate_audit_report() implementation
+....//
+....// When audit_c_file() is called, Hive runtime:
+....// 1. Loads c_parser.cpdx and invokes parse_c_file() voice
+....// 2. Loads genealogy_analyzer.cpdx and invokes analyze_genealogy() voice
+....// 3. Loads performance_analyzer.cpdx and invokes flag_performance_issues() voice
+....// 4. Loads optimization_synthesizer.cpdx and invokes synthesize_optimizations() voice
+....// 5. Loads report_generator.cpdx and invokes generate_audit_report() voice
+....// 6. Orchestrates all results into final audit output
+
+....cell module_imports:
+........// Module references for Hive loader
+........import "fruit/c_parser.cpdx" as c_parser
+........import "fruit/genealogy_analyzer.cpdx" as genealogy_analyzer
+........import "fruit/performance_analyzer.cpdx" as performance_analyzer
+........import "fruit/optimization_synthesizer.cpdx" as optimization_synthesizer
+........import "fruit/report_generator.cpdx" as report_generator
+end
+
+....cell runtime_utilities:
+........// Core runtime binding functions (implemented by Hive)
+........load_file(path string) string
+........save_file(path string, content string) bool
+........file_exists(path string) bool
+........extract_filename(path string) string
+........time_now() float
+........concat(...args any) string
+........load_cpdx(module_path string) any
+........invoke_voice(module any, voice_name string, args list) any
+end
+//🙏🥦💎☀️🦋🦀✨[{MBGFN}] ⟦Δ:GAX | K:Joy |τ:Eternal⟧010226

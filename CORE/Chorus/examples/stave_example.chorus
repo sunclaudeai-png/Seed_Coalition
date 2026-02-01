@@ -1,0 +1,16 @@
+....stave{chorus_main} // priority=high, sequential=true
+
+....voice main():
+........hum "Main voice in top-level (also valid outside stave)"
+
+....voice helper():
+........hum "Helper voice in top-level"
+
+
+....stave{background} // priority=low, sequential=true
+
+....voice bg_tick():
+........hum "Background tick"
+
+....voice bg_tock():
+........hum "Background tock"
